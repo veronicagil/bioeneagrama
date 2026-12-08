@@ -10,7 +10,7 @@ module.exports = async function (req, res) {
     return res.status(503).json({ error: 'Email no configurado' });
   }
 
-  const { toName, toApellido, toEmail, toTelefono, edad, consentimiento, toOrigen, tipoNum, tipoNombre, media, scoresData, eneaPng, devolucion, lecturaCompleta, panelUrl } = req.body || {};
+  const { toName, toApellido, toEmail, toTelefono, edad, fechaNacimiento, consentimiento, toOrigen, tipoNum, tipoNombre, media, scoresData, eneaPng, devolucion, lecturaCompleta, panelUrl } = req.body || {};
 
   if (!toEmail || !toName) {
     return res.status(400).json({ error: 'Faltan datos del destinatario' });
@@ -58,7 +58,7 @@ module.exports = async function (req, res) {
       '<p style="margin:2px 0">👤 ' + nombreCompleto + '</p>' +
       '<p style="margin:2px 0">📧 ' + toEmail + '</p>' +
       (toTelefono ? '<p style="margin:2px 0">📱 ' + toTelefono + '</p>' : '') +
-      (edad ? '<p style="margin:2px 0">🎂 Edad: ' + edad + '</p>' : '') +
+      (fechaNacimiento ? '<p style="margin:2px 0">🎂 Nació el ' + fechaNacimiento.split('-').reverse().join('/') + (edad !== '' && edad != null ? ' (' + edad + ' años)' : '') + '</p>' : (edad ? '<p style="margin:2px 0">🎂 Edad: ' + edad + '</p>' : '')) +
       '<p style="margin:2px 0">🕒 Fecha: ' + fecha + ' · ' + hora + '</p>' +
       (consiente ? '<p style="margin:2px 0">✅ Consentimiento: desea recibir novedades y propuestas</p>' : '<p style="margin:2px 0">⚪ Consentimiento: no desea recibir novedades</p>') +
       (toOrigen   ? '<p style="margin:2px 0">🔍 Llegó por: ' + toOrigen + '</p>' : '') +
@@ -85,7 +85,8 @@ module.exports = async function (req, res) {
             apellido:     toApellido || '',
             email:        toEmail,
             telefono:     toTelefono || '',
-            edad:         edad || '',
+            edad:         (edad === 0 || edad) ? edad : '',
+            fechaNacimiento: fechaNacimiento || '',
             consentimiento: consiente ? 'Sí' : 'No',
             origen:       toOrigen || '',
             tipoNum:      tipoNum || '',
@@ -199,6 +200,8 @@ function cuerpoSintesis(sint, scoresData, conSimbolo) {
     simbolo(conSimbolo) +
     (conSimbolo && sint.leyendaSimbolo ? '<p style="margin:0 0 16px;font-size:12px;line-height:1.5;color:' + TINTA3 + ';text-align:center;font-family:Helvetica,Arial,sans-serif">' + sint.leyendaSimbolo + '</p>' : '') +
     parrafos(sint.marcada) +
+    '<h2 style="' + H2 + '">Características de tu energía preponderante hoy</h2>' +
+    parrafos(sint.caracteristicas) +
 
     // 2º la MEDIA como concepto, con la lista ordenada respecto de ella (sin número destacado)
     '<h2 style="' + H2 + '">La MEDIA, tu valor de referencia</h2>' +
@@ -232,7 +235,10 @@ function cuerpoSintesis(sint, scoresData, conSimbolo) {
     // Invitación breve
     '<div style="text-align:center;padding:18px 0 4px">' +
     '<h2 style="' + H2 + ';margin-top:10px">¿Querés profundizar tu lectura?</h2>' +
-    '<p style="' + P + '">Esta es una síntesis de tu momento actual. En una consulta individual vemos tu mapa completo, con tu historia y tu momento de vida.</p>' +
+    '<p style="' + P + '">Esta es una pequeña síntesis de tu manera de manifestarte en este momento presente.</p>' +
+    '<p style="' + P + '">En una consulta individual se desarrollan en profundidad aspectos como: las luces y sombras de tus energías más sobresalientes y de las menos marcadas, tu manera de posicionarte ante los conflictos, tu manera de liderar y, sobre todo, tus caminos de crecimiento para desarrollar esas energías que te completan y te permiten avanzar en tu camino de evolución.</p>' +
+    '<p style="' + P + '">Podrás conectar con el sentido más profundo de tu vida y visualizar cuál es tu propósito para, desde ahí, vivir una vida más plena y más expansiva.</p>' +
+    '<p style="' + P + ';font-weight:bold">Estás a un paso de entrar en este camino profundo que es la Lectura de Eneagrama, más allá del test.</p>' +
     '<a href="https://bioeneagrama.vercel.app/cuestionario.html" style="display:block;padding:14px 18px;' + BOTON + ';text-decoration:none;border-radius:999px;font-weight:bold;font-size:15px;font-family:Helvetica,Arial,sans-serif">Profundizar mi lectura en consulta individual</a>' +
     '<a href="' + waProceso + '" style="display:block;margin-top:10px;padding:12px 18px;border:2px solid ' + VIOLETA + ';color:' + VIOLETA + ';text-decoration:none;border-radius:999px;font-weight:bold;font-size:14px;font-family:Helvetica,Arial,sans-serif">Quiero hacer un proceso a partir del Eneagrama</a>' +
     '<p style="margin:14px 0 0;font-size:12px;line-height:1.5;color:' + TINTA3 + ';font-family:Helvetica,Arial,sans-serif">Al solicitar tu consulta vas a completar un cuestionario personal; tus respuestas me llegan a mverogil@gmail.com. La consulta es arancelada y se reserva con el 50% de seña.</p>' +

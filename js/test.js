@@ -14,6 +14,7 @@
   let userEmail        = '';
   let userTelefono     = '';
   let userEdad         = '';
+  let userNacimiento   = '';
   let userConsentimiento = false;
   let userOrigen       = '';
 
@@ -159,6 +160,7 @@
           toEmail:         userEmail,
           toTelefono:      userTelefono,
           edad:            userEdad,
+          fechaNacimiento: userNacimiento,
           consentimiento:  userConsentimiento ? 'Sí' : 'No',
           toOrigen:        userOrigen,
           tipoNum:         'Tipo ' + dominante,
@@ -173,6 +175,16 @@
   // ──────────────────────────────────────────────
   // FORMULARIO INICIAL (nombre + email)
   // ──────────────────────────────────────────────
+  // Edad en años cumplidos a partir de AAAA-MM-DD ('' si la fecha no es válida)
+  function calcularEdad(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    const hoy = new Date();
+    let edad = hoy.getFullYear() - +m[1];
+    if (hoy.getMonth() + 1 < +m[2] || (hoy.getMonth() + 1 === +m[2] && hoy.getDate() < +m[3])) edad--;
+    return edad >= 0 && edad <= 120 ? edad : '';
+  }
+
   function setupEmailForm() {
     const errorEl = document.getElementById('email-error');
 
@@ -181,12 +193,13 @@
       const apellido      = document.getElementById('input-apellido').value.trim();
       const email         = document.getElementById('input-email').value.trim();
       const tel           = document.getElementById('input-telefono').value.trim();
-      const edad          = document.getElementById('input-edad').value.trim();
+      const nacimiento    = document.getElementById('input-nacimiento').value; // AAAA-MM-DD
+      const edad          = calcularEdad(nacimiento);
       const consentimiento = document.getElementById('input-consentimiento').checked;
       const origen        = document.getElementById('input-origen').value;
       const emailValido   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      if (!nombre || !apellido || !emailValido) {
+      if (!nombre || !apellido || !emailValido || edad === '') {
         errorEl.classList.remove('hidden');
         return;
       }
@@ -196,6 +209,7 @@
       userEmail        = email;
       userTelefono     = tel;
       userEdad         = edad;
+      userNacimiento   = nacimiento;
       userConsentimiento = consentimiento;
       userOrigen       = origen;
 

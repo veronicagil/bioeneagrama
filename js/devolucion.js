@@ -300,7 +300,10 @@ function construirSintesis(scores) {
     grupos: { encima: a.encima, enRef: a.enRef, debajo: a.debajo },
     marcada: [
       marcada,
-      'En el símbolo aparece destacada porque marca una <strong>tendencia hacia tu esencia</strong>, la energía con la que nacemos y que no cambia. Esa tendencia se confirma con el tiempo y en una lectura personalizada; por ahora muestra cómo te estás moviendo hoy.',
+      'En el símbolo aparece destacada porque marca una <strong>tendencia hacia tu esencia</strong>, la energía con la que nacemos y que no cambia. Esa tendencia se confirma con el tiempo y en una lectura personalizada; por ahora muestra cómo te estás moviendo hoy.'
+    ],
+    // Luces y sombras de la energía más marcada: va bajo su propio título en el mail
+    caracteristicas: [
       'En su luz, ' + L.recurso.charAt(0).toLowerCase() + L.recurso.slice(1) + ' En su sombra, puede aparecer la tendencia a ' + L.sombra + '. Las dos caras son parte de lo que todos tenemos.'
     ],
     bajas: {

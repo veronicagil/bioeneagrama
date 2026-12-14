@@ -145,8 +145,8 @@ $$('form.sus').forEach(form => {
     try {
       const r = await fetch(SUSCRIPCION_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Nueva suscripción a las newsletters · ' + (nom.value.trim() || email), tipo: 'Suscripción al blog', nombre: nom.value.trim(), email, pagina: location.pathname })
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams({ _subject: 'Nueva suscripción a las newsletters · ' + (nom.value.trim() || email), tipo: 'Suscripción al blog', nombre: nom.value.trim(), email, pagina: location.pathname })
       });
       if (!r.ok) throw new Error(r.status);
       form.reset();

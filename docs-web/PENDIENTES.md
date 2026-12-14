@@ -19,7 +19,7 @@ En el código cada uno está marcado con un comentario `<!-- PENDIENTE: ... -->`
 - Enlaces **"Ver más →"** en "Qué hago" y en "Un solo camino, dos puertas", que llevan a cada servicio.
 - En eneatipos: **"¿Desde qué energía estás actuando hoy?"** + botón al test. En la ventana de cada eneatipo: "Lo que la mueve", "Su camino de crecimiento" y "No te define: es una foto de este momento de tu vida y una invitación a mirarte".
 - En el test: las etiquetas **"Gratuito · A tu ritmo · Resultado por correo"**.
-- Bajo el formulario: **"Solo uso tu correo para enviarte las reflexiones. Podés darte de baja cuando quieras."**
+- Bajo el formulario: **"Solo uso tu correo para enviarte las newsletters. Podés darte de baja cuando quieras."**
 - Blog: subtítulo **"Notas sobre el cuerpo, la esencia y el camino de mirarnos."** y el resumen de "Dar el paso" en la lista.
 - Página 404: **"Este camino no lleva a ningún lado."**
 - Mensajes precargados de WhatsApp de cada botón (están en cada botón, en el atributo `data-wa="..."`).

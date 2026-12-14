@@ -5,7 +5,7 @@ La web está en la carpeta **`sitio/`**. Es HTML, CSS y JavaScript simples: no h
 ```
 sitio/
 ├── index.html                 ← la página principal
-├── blog/index.html            ← la lista de reflexiones
+├── blog/index.html            ← la lista de newsletters
 ├── blog/dar-el-paso/index.html← la primera nota completa
 ├── 404.html                   ← página de "no encontrado"
 ├── assets/css/site.css        ← colores, tipografías y diseño
@@ -52,4 +52,4 @@ La idea es sumar la carpeta `sitio/` al mismo proyecto de Vercel donde vive el t
 
 ## Suscripciones
 
-El formulario "Recibí las próximas reflexiones" manda cada suscripción a tu **Formspree** (formulario `xnjwgnle`): te llega un mail y queda guardada en el panel de Formspree. Desde ahí copiás los correos a tu servicio de envío de mails.
+El formulario "Recibí las próximas newsletters" manda cada suscripción a tu **Formspree** (formulario `xnjwgnle`): te llega un mail y queda guardada en el panel de Formspree. Desde ahí copiás los correos a tu servicio de envío de mails.

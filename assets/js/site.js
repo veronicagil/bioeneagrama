@@ -134,7 +134,7 @@ $$('form.sus').forEach(form => {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = mail.value.trim();
-    if (!email) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return decir('Escribí tu correo para poder enviarte las reflexiones.', 'err'); }
+    if (!email) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return decir('Escribí tu correo para poder enviarte las newsletters.', 'err'); }
     if (!okMail(email)) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return decir('Revisá el correo: parece que falta algo (por ejemplo, nombre@gmail.com).', 'err'); }
     if ($('input[name="web"]', form).value) return decir('¡Gracias!', 'ok'); // trampa para robots
 
@@ -146,14 +146,14 @@ $$('form.sus').forEach(form => {
       const r = await fetch(SUSCRIPCION_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'Nueva suscripción a las reflexiones · ' + (nom.value.trim() || email), tipo: 'Suscripción al blog', nombre: nom.value.trim(), email, pagina: location.pathname })
+        body: JSON.stringify({ _subject: 'Nueva suscripción a las newsletters · ' + (nom.value.trim() || email), tipo: 'Suscripción al blog', nombre: nom.value.trim(), email, pagina: location.pathname })
       });
       if (!r.ok) throw new Error(r.status);
       form.reset();
-      decir('¡Listo! Ya estás en la lista. Te van a llegar las próximas reflexiones de Bioeneagrama.', 'ok');
+      decir('¡Listo! Ya estás en la lista. Te van a llegar las próximas newsletters de Bioeneagrama.', 'ok');
     } catch (err) {
       msg.className = 'msg err';
-      msg.innerHTML = 'No pudimos guardar tu correo en este momento. Probá de nuevo en un rato o <a href="' + wa('Hola Verónica, quiero recibir las reflexiones de Bioeneagrama. Mi correo es ' + email) + '" target="_blank" rel="noopener">escribime por WhatsApp</a>.';
+      msg.innerHTML = 'No pudimos guardar tu correo en este momento. Probá de nuevo en un rato o <a href="' + wa('Hola Verónica, quiero recibir las newsletters de Bioeneagrama. Mi correo es ' + email) + '" target="_blank" rel="noopener">escribime por WhatsApp</a>.';
     } finally {
       btn.disabled = false;
       btn.textContent = original;

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /lectura.html
+
+Sitemap: https://bioeneagrama.vercel.app/sitemap.xml

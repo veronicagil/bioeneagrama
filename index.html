@@ -1,298 +1,468 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bio Eneagrama · Vero Gil</title>
-  <meta name="description" content="Autoconocimiento profundo a través del Eneagrama. Herramienta de transformación personal con Vero Gil.">
-  <link rel="stylesheet" href="css/styles.css">
-  <style>
-    body { overflow-x: hidden; }
-
-    /* Fondo con símbolo del eneagrama */
-    .enea-bg {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(110vw, 110vh);
-      height: min(110vw, 110vh);
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.075;
-    }
-
-    .landing-wrap {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Hero */
-    .hero {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 72px 24px 48px;
-    }
-
-    .hero-titulo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.6rem, 8vw, 4.2rem);
-      font-weight: 300;
-      letter-spacing: 0.04em;
-      background: linear-gradient(135deg, #E8552A 10%, #8B1D5A 50%, #472E56 90%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-
-    .hero-tagline {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(1.1rem, 3.5vw, 1.35rem);
-      color: var(--sub);
-      line-height: 1.55;
-      max-width: 340px;
-      margin-bottom: 32px;
-    }
-
-    .hero-autor {
-      display: inline-block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 40px;
-      position: relative;
-      padding: 0 16px;
-    }
-
-    .hero-autor::before,
-    .hero-autor::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 28px;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .hero-autor::before { right: 100%; margin-right: -12px; }
-    .hero-autor::after  { left:  100%; margin-left:  -12px; }
-
-    .hero-cta {
-      display: inline-block;
-      padding: 16px 48px;
-      background: linear-gradient(135deg, #E8552A 0%, #8B1D5A 50%, #472E56 100%);
-      color: #fff;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      border-radius: 50px;
-      text-decoration: none;
-      letter-spacing: 0.03em;
-      box-shadow: 0 8px 32px rgba(255,102,52,0.25);
-      transition: box-shadow 0.2s, transform 0.15s;
-    }
-
-    .hero-cta:hover {
-      box-shadow: 0 12px 40px rgba(255,102,52,0.35);
-      transform: translateY(-2px);
-    }
-
-    .hero-cta:active { transform: translateY(0); }
-
-    /* Separador decorativo */
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 24px;
-      margin: 0 auto 32px;
-      max-width: 320px;
-      opacity: 0.4;
-    }
-
-    .divider-line { flex: 1; height: 1px; background: var(--border); }
-    .divider-dot  { width: 4px; height: 4px; border-radius: 50%; background: var(--violet); }
-
-    /* Sección info */
-    .info-section {
-      padding: 0 20px 56px;
-      max-width: 560px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .info-card {
-      background: rgba(255,255,255,0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      margin-bottom: 16px;
-    }
-
-    .info-card h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      color: var(--violet);
-      margin-bottom: 10px;
-    }
-
-    .info-card p {
-      font-size: 0.93rem;
-      color: var(--sub);
-      line-height: 1.65;
-      margin-bottom: 8px;
-    }
-
-    .info-card p:last-child { margin-bottom: 0; }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .feat {
-      background: rgba(255,255,255,0.7);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-    }
-
-    .feat-icon { font-size: 1.6rem; margin-bottom: 6px; }
-
-    .feat-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      color: var(--violet);
-      font-weight: 600;
-    }
-
-    .feat-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 3px;
-      line-height: 1.4;
-    }
-
-    .footer-land {
-      text-align: center;
-      padding: 20px 16px 32px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioeneagrama · Verónica Gil · Eneagrama y biodecodificación</title>
+<meta name="description" content="Acompaño procesos de autoconocimiento integrando el eneagrama y la biodecodificación. Sesiones de lectura de bioeneagrama, procesos de acompañamiento, talleres y un test gratuito para empezar a mirarte.">
+<link rel="canonical" href="https://bioeneagrama.vercel.app/">
+<meta name="theme-color" content="#470F23">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Bioeneagrama · Verónica Gil">
+<meta property="og:title" content="Bioeneagrama · Un espacio para mirarte">
+<meta property="og:description" content="Eneagrama y biodecodificación para el despertar individual. Sesiones, talleres y un test para empezar a mirarte.">
+<meta property="og:url" content="https://bioeneagrama.vercel.app/">
+<meta property="og:image" content="https://bioeneagrama.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Red+Hat+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/img/hero.jpg">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Bioeneagrama · Verónica Gil","description":"Acompañamiento de procesos de autoconocimiento integrando el eneagrama y la biodecodificación.","url":"https://bioeneagrama.vercel.app/","image":"https://bioeneagrama.vercel.app/assets/img/og.jpg","telephone":"+5491149169532","email":"mverogil@gmail.com","areaServed":"AR","founder":{"@type":"Person","name":"Verónica Gil"}}
+</script>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<!-- FONDO: símbolo del eneagrama, delicado, detrás de todo -->
-<svg class="enea-bg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FF6634"/>
-      <stop offset="100%" stop-color="#472E56"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Círculo exterior -->
-  <circle cx="300" cy="300" r="240" fill="none" stroke="url(#g1)" stroke-width="1.4"/>
-
-  <!-- Triángulo: T9–T3–T6 -->
-  <polygon points="300,60 508,420 92,420"
-           fill="none" stroke="url(#g1)" stroke-width="1.1"/>
-
-  <!-- Héxada: T1–T4–T2–T8–T5–T7–T1 -->
-  <polyline points="454,116 382,526 536,258 146,116 218,526 64,258 454,116"
-            fill="none" stroke="url(#g1)" stroke-width="1.1"/>
-
-  <!-- Puntos de cada tipo -->
-  <circle cx="300" cy="60"  r="4.5" fill="url(#g1)"/><!-- T9 -->
-  <circle cx="454" cy="116" r="4.5" fill="url(#g1)"/><!-- T1 -->
-  <circle cx="536" cy="258" r="4.5" fill="url(#g1)"/><!-- T2 -->
-  <circle cx="508" cy="420" r="4.5" fill="url(#g1)"/><!-- T3 -->
-  <circle cx="382" cy="526" r="4.5" fill="url(#g1)"/><!-- T4 -->
-  <circle cx="218" cy="526" r="4.5" fill="url(#g1)"/><!-- T5 -->
-  <circle cx="92"  cy="420" r="4.5" fill="url(#g1)"/><!-- T6 -->
-  <circle cx="64"  cy="258" r="4.5" fill="url(#g1)"/><!-- T7 -->
-  <circle cx="146" cy="116" r="4.5" fill="url(#g1)"/><!-- T8 -->
-
-  <!-- Centro -->
-  <circle cx="300" cy="300" r="3" fill="url(#g1)"/>
-</svg>
-
-<!-- CONTENIDO -->
-<div class="landing-wrap">
-
-  <section class="hero">
-    <h1 class="hero-titulo">Bio Eneagrama</h1>
-    <p class="hero-tagline">El mapa que te ayuda a visibilizar<br>la energía que te mueve</p>
-    <span class="hero-autor">Vero Gil</span>
-    <p class="hero-note">Este resultado no define quién sos. Es una fotografía del momento actual: refleja desde dónde estás observando, sintiendo y actuando hoy.</p>
-    <a href="test.html" class="hero-cta">Hacer el Test Gratuito</a>
-  </section>
-
-  <div class="divider">
-    <div class="divider-line"></div>
-    <div class="divider-dot"></div>
-    <div class="divider-line"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Bioeneagrama · Verónica Gil, inicio"><img src="/assets/img/logo-vg-marsala.png" alt="VG · Verónica Gil" width="51" height="52"></a>
+    <div class="right">
+      <nav class="menu" id="menu" aria-label="Secciones">
+        <a href="#quien">Quién soy</a>
+        <a href="#bioeneagrama">Bioeneagrama</a>
+        <a href="#eneatipos">Eneatipos</a>
+        <a href="#sesiones">Sesiones</a>
+        <a href="#talleres">Talleres</a>
+        <a href="#test">Test</a>
+        <a href="#blog">Blog</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn light mob" href="/test.html">Hacer el test</a>
+      </nav>
+      <a class="btn sm" href="/test.html">Hacer el test</a>
+      <button class="burger" type="button" aria-label="Abrir el menú" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
   </div>
+</header>
 
-  <section class="info-section">
+<main id="contenido">
+<section class="intro" aria-label="Verónica Gil">
+  <img src="/assets/img/logo-vg-claro.png" alt="VG · Verónica Gil" width="300" height="308">
+  <a class="down" href="#quien" aria-label="Bajar a Quién soy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+</section>
 
-    <div class="features-grid">
-      <div class="feat">
-        <div class="feat-icon">🌀</div>
-        <div class="feat-name">180 afirmaciones</div>
-        <div class="feat-desc">Explora tu luz y tu sombra</div>
-      </div>
-      <div class="feat">
-        <div class="feat-icon">🎯</div>
-        <div class="feat-name">9 tipos</div>
-        <div class="feat-desc">Tu tipo dominante y energía central</div>
-      </div>
-      <div class="feat">
-        <div class="feat-icon">📊</div>
-        <div class="feat-name">Mapa visual</div>
-        <div class="feat-desc">Tu símbolo personal en tiempo real</div>
-      </div>
-      <div class="feat">
-        <div class="feat-icon">💡</div>
-        <div class="feat-name">Autoobservación</div>
-        <div class="feat-desc">Punto de partida para transformarte</div>
-      </div>
+<section id="quien">
+  <div class="wrap two">
+    <div class="frame"><img src="/assets/img/hero.jpg" alt="Verónica Gil apoyada en el marco de una puerta blanca, con chaleco y pantalón de lino crema" width="900" height="1599" style="object-position:50% 25%"></div>
+    <div>
+      <p class="label">Quién soy · Qué hago</p>
+      <h2>Soy <em>Verónica Gil</em></h2>
+      <p>Acompaño procesos de autoconocimiento desde dos caminos que forman parte de mi manera de comprender la vida: la biodecodificación y el eneagrama. Los uno en una sola propuesta, Bioeneagrama.</p>
+      <p>Creo que todos venimos a evolucionar y a ser felices, y que la sabiduría ya está en cada persona. Mi tarea es ayudar a sacar las capas que tapan la luz que todos tenemos, para que cada persona pueda reconocerse y recordar que el poder está en su centro.</p>
+      <h3 class="qh">Qué hago</h3>
+      <p class="lead2">Acompaño procesos de autoconocimiento integrando el eneagrama y la biodecodificación.</p>
+      <ul class="quehago">
+        <li><b>Acompañamiento a partir de un síntoma, una dolencia o un conflicto emocional:</b> cuando el cuerpo o el alma nos hablan, es la puerta de entrada para sanar. Proceso de seguimiento profundo diagramado en cuatro encuentros iniciales a lo largo de dos meses, para que puedas comprender el mensaje del síntoma y ver el cambio en tu vida diaria. <a href="#cuerpo">Ver más →</a></li>
+        <li><b>Sesiones de lectura de bioeneagrama:</b> una mirada de tu esencia al momento que estás atravesando, sobre tu mapa personal (un encuentro de dos horas aproximadamente). <a href="#lectura">Ver más →</a></li>
+        <li><b>Talleres y charlas:</b> presenciales y online, para mirarnos en grupo. <a href="#talleres">Ver más →</a></li>
+      </ul>
+      <p>Te acompaño si estás en un momento de búsqueda de propósito y/o desarrollo de la conciencia. Mirar tu esencia, tu historia, tus vínculos y lo que tu cuerpo viene diciendo, para encontrar respuestas concretas a las preguntas de la vida.</p>
+      <!-- PENDIENTE: tu formación y recorrido (ver PENDIENTES.md) -->
     </div>
+  </div>
+</section>
 
-    <div class="info-card">
-      <h2>¿Qué es el Eneagrama?</h2>
-      <p>El Eneagrama es una herramienta de autoconocimiento que describe nueve tipos de personalidad y cómo cada uno percibe el mundo, reacciona ante el conflicto y se relaciona con los demás.</p>
-      <p>No te define. Es el mapa que te ayuda a visibilizar aspectos de tu personalidad para conocer la energía que te arrastra y te permite integrar lo que te lleva a tu evolución consciente.</p>
-      <p><strong>El test es completamente gratuito.</strong></p>
+<div class="hero" id="inicio">
+  <div class="txt">
+    <p class="label">Bioeneagrama · Acompañamiento uno a uno</p>
+    <h1>Un espacio para <em>mirarte.</em></h1>
+    <div class="ctas">
+      <a class="btn" href="https://wa.me/5491149169532" data-wa="Hola Verónica, vi tu web y quiero contarte qué me trae.">Contame qué te trae</a>
+      <a class="btn alt" href="#test">Hacer el test</a>
     </div>
-
-  </section>
-
-  <footer class="footer-land">
-    Bio Eneagrama &nbsp;·&nbsp; Vero Gil
-  </footer>
-
+    <p class="quote">«El eneagrama será el mapa, vos el viajero, y el recorrido tu despertar.»</p>
+  </div>
+  <div class="ph">
+    <img src="/assets/img/leyendo.jpg" alt="Verónica Gil leyendo un libro, sentada y mirando hacia abajo" width="900" height="1599" style="object-position:50% 40%">
+    <svg class="star" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg>
+  </div>
 </div>
 
+<section class="empezar" aria-labelledby="empezar-t">
+  <div class="wrap">
+    <p class="label">Por dónde empezar</p>
+    <h2 id="empezar-t">¿Qué te trae <em>hoy?</em></h2>
+    <div class="rutas">
+      <a class="ruta rv" href="#test">
+        <span class="n">Quiero conocerme</span>
+        <b>Entrás por el eneagrama</b>
+        <span>Empezá por el test, una primera puerta para mirarte, y seguimos con una sesión de lectura.</span>
+        <i>Ir al test</i>
+      </a>
+      <a class="ruta rv" href="#cuerpo">
+        <span class="n">Traigo un síntoma</span>
+        <b>Entrás por la biodecodificación</b>
+        <span>Cuando el cuerpo o el alma nos hablan, es la puerta de entrada para sanar.</span>
+        <i>Cómo es el acompañamiento</i>
+      </a>
+      <a class="ruta rv" href="#talleres">
+        <span class="n">Quiero mirarme en grupo</span>
+        <b>Talleres y encuentros</b>
+        <span>Presenciales, online y para equipos de trabajo.</span>
+        <i>Ver los talleres</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="bio" id="bioeneagrama">
+  <div class="wrap">
+    <div class="bioHead">
+      <div>
+        <p class="label">Qué es Bioeneagrama</p>
+        <h2>El cuerpo es el mensajero; la esencia, el camino; <em>el ser, el destino.</em></h2>
+        <p class="lead">Bioeneagrama acerca la biodecodificación y el eneagrama para el despertar individual. Son dos lentes que para mí son convergentes: dos caminos que, al profundizarse, nos permiten descubrir e integrar partes nuestras para la propia evolución.</p>
+      </div>
+      <div class="frame rv"><img src="/assets/img/escritorio.jpg" alt="Verónica Gil leyendo un cuaderno en su escritorio, junto a la computadora" width="900" height="1599" loading="lazy" style="object-position:55% 45%"></div>
+    </div>
+
+    <div class="caminos">
+      <article class="rv">
+        <p class="n">Camino 1</p>
+        <h3>El cuerpo habla · <em>biodecodificación</em></h3>
+        <p>El cuerpo viene hablando desde toda la vida, y viene hablando con mucha coherencia. Lo que falta es poder leer esa línea.</p>
+        <p>Creo que el síntoma físico siempre trae un mensaje para despertarnos. Aparece en el cuerpo cuando el alma ya intentó por otros caminos y no fue escuchada. Por eso lo miro como una llave de la puerta de entrada al Ser, y elijo ser aliada del síntoma y no combatiente del mensajero.</p>
+        <p>Todo conflicto o todo síntoma es un dolor congelado. Recorremos tu historia, tus vínculos y las escenas donde quedó guardada esa emoción, para poder expresarla y ponerte en coherencia con tus palabras y tus acciones.</p>
+      </article>
+      <article class="rv">
+        <p class="n">Camino 2</p>
+        <h3>El mapa · <em>eneagrama</em></h3>
+        <p>Nueve miradas diferentes de ver la vida. Un puente entre la psicología y la espiritualidad.</p>
+        <p>Tu esencia es la energía que trajiste al nacer y que te arrastra en tu manera de actuar: los pies desde donde te parás en la vida. Cada energía tiene una luz, cuando está en armonía y equilibrio, y una sombra, cuando se va al extremo.</p>
+        <p>El eneagrama no es un encasillamiento, ni un destino, ni un juicio. Es una foto de este momento de tu vida y una invitación a mirarte, con caminos de crecimiento hacia la luz de las demás energías.</p>
+      </article>
+    </div>
+
+    <h3 class="sub">Dos maneras de llegar</h3>
+    <p class="une">Podés llegar por el cuerpo o por una pregunta sobre vos. Cada manera de llegar empieza distinto, y las dos se encuentran en el mismo camino.</p>
+    <div class="dif" role="table" aria-label="Dos maneras de llegar a Bioeneagrama">
+      <div class="row hd" role="row"><span role="columnheader"></span><span role="columnheader">Por el cuerpo · biodecodificación</span><span role="columnheader">Por una pregunta · eneagrama</span></div>
+      <div class="row" role="row"><b role="rowheader">¿Qué te trae a la consulta?</b><span role="cell">Con un síntoma, un dolor físico o emocional.</span><span role="cell">Con ganas de conocerte y mirarte.</span></div>
+      <div class="row" role="row"><b role="rowheader">¿Qué revisaremos?</b><span role="cell">Tu historia, tus vínculos y la emoción que quedó congelada.</span><span role="cell">Tu esencia, la energía desde la que estás actuando hoy, su luz y su sombra.</span></div>
+      <div class="row" role="row"><b role="rowheader">¿Qué abordaremos?</b><span role="cell">El mapa de tus síntomas y vínculos, líneas de tiempo y actos simbólicos.</span><span role="cell">La lectura de tu mapa personal y microacciones para cada tipología.</span></div>
+    </div>
+
+    <h3 class="sub">Cómo se unen</h3>
+    <p class="une">Somos un todo. Lo físico, lo mental y lo emocional están dando señales todo el tiempo para ver por dónde seguir el camino. El síntoma muestra lo que tu esencia no pudo mostrar; el eneagrama te ayuda a reconocer en tu esencia lo que el cuerpo venía diciendo. El eneagrama es la bisagra: llega cuando estás preparada o preparado para mirarte, y desde ahí lo físico, lo emocional y lo vincular se integran en un mismo camino.</p>
+
+    <h3 class="sub">Un solo camino, dos puertas</h3>
+    <div class="dospuertas">
+      <div class="rv">
+        <p class="n">Si llegás buscando conocerte</p>
+        <p>Entrás por el eneagrama. Siempre se empieza por una <b>sesión de lectura</b>, y si querés profundizar seguimos con un <b>proceso de acompañamiento</b> de cuatro encuentros.</p>
+        <a class="go" href="#lectura">Ver la sesión de lectura →</a>
+      </div>
+      <div class="eje" aria-hidden="true"><span>Consciencia</span><span>Comprensión</span><span>Microacción</span><span>Transformación</span></div>
+      <div class="rv">
+        <p class="n">Si llegás con un síntoma</p>
+        <p>Entrás por la biodecodificación. Primero escuchamos al cuerpo, con mucho cuidado, y cuando ya pudimos mirar tus vínculos, llega la <b>lectura de eneagrama</b>.</p>
+        <a class="go" href="#cuerpo">Ver el acompañamiento →</a>
+      </div>
+    </div>
+    <p class="cuidado">Las dos puertas comparten el mismo tronco y el mismo método. Acompaño de manera complementaria a la atención médica y psicológica, y la decisión de cada movimiento es siempre tuya.</p>
+    <p class="mapa2">«Bioeneagrama ilumina y acompaña, y el paso lo da cada persona.»</p>
+  </div>
+</section>
+
+<section class="dark metodo" id="metodo">
+  <svg class="star" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg>
+  <div class="wrap" style="position:relative">
+    <img class="logo" src="/assets/img/logo-horiz-claro.png" alt="Bioeneagrama · Verónica Gil" width="360" height="140" loading="lazy">
+    <p class="label">El método</p>
+    <h2>Un camino <em>en espiral.</em></h2>
+    <p class="lead">El cuerpo invita a escuchar, la personalidad muestra los caminos que solemos tomar, y la conciencia nos permite elegir qué paso dar.</p>
+    <figure class="espiral" aria-labelledby="espiral-cap">
+      <svg viewBox="-110 30 2290 1620" role="img" aria-label="Espiral ascendente: autoobservación en la base, y luego consciencia, comprensión, microacción y transformación, hacia toda la vida">
+        <defs>
+          <linearGradient id="g12" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C9B0F0"/><stop offset="1" stop-color="#E7A3C8"/></linearGradient>
+          <linearGradient id="g34" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6634"/><stop offset="1" stop-color="#FFB596"/></linearGradient>
+          <linearGradient id="gtop" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#FFB596" stop-opacity=".8"/><stop offset="1" stop-color="#FFB596" stop-opacity="0"/></linearGradient>
+        </defs>
+        <ellipse cx="960" cy="1488" rx="430" ry="134" fill="#F6EEE3" stroke="#E3CCFF" stroke-width="4"/>
+        <line x1="960" y1="300" x2="960" y2="1450" stroke="#F6EEE3" stroke-opacity=".4" stroke-width="3" stroke-dasharray="10 12"/>
+        <line x1="960" y1="300" x2="960" y2="180" stroke="#F6EEE3" stroke-width="5"/>
+        <path d="M942 186 L960 150 L978 186 Z" fill="#F6EEE3"/>
+        <text x="960" y="104" text-anchor="middle" class="sp-vida">toda la vida</text>
+        <path d="M1230 1398 C1290 1370 1330 1340 1328 1298" fill="none" stroke="#8DA79E" stroke-width="9" stroke-linecap="round"/>
+        <path d="M1328 1298 C1330 1188 1000 1102 593 1102" fill="none" stroke="#8DA79E" stroke-opacity=".7" stroke-width="3.5"/>
+        <path d="M593 1108 C1050 1110 1330 1010 1328 890" fill="none" stroke="url(#g12)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M1328 890 C1330 780 1000 712 593 712" fill="none" stroke="#E7A3C8" stroke-opacity=".6" stroke-width="3.5"/>
+        <path d="M593 717 C1050 719 1330 619 1328 499" fill="none" stroke="url(#g34)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M1328 499 C1330 389 1000 315 630 315" fill="none" stroke="url(#gtop)" stroke-width="3.5"/>
+        <g class="sp-node"><circle cx="593" cy="1105" r="26" stroke="#C9B0F0"/><text x="593" y="1115" fill="#C9B0F0">1</text></g>
+        <g class="sp-node"><circle cx="1328" cy="890" r="26" stroke="#E7A3C8"/><text x="1328" y="900" fill="#E7A3C8">2</text></g>
+        <g class="sp-node"><circle cx="593" cy="715" r="26" stroke="#FF6634"/><text x="593" y="725" fill="#FF6634">3</text></g>
+        <g class="sp-node"><circle cx="1328" cy="499" r="26" stroke="#FFB596"/><text x="1328" y="509" fill="#FFB596">4</text></g>
+        <text x="545" y="1135" text-anchor="end" class="sp-et">Consciencia</text>
+        <text x="1378" y="920" class="sp-et">Comprensión</text>
+        <text x="545" y="745" text-anchor="end" class="sp-et">Microacción</text>
+        <text x="1378" y="529" class="sp-et">Transformación</text>
+        <text x="960" y="1500" text-anchor="middle" class="sp-base">AUTOOBSERVACIÓN</text>
+        <text x="960" y="1556" text-anchor="middle" class="sp-labase">la base</text>
+      </svg>
+      <figcaption id="espiral-cap">
+        <ol class="spiral">
+          <li><b>Consciencia</b><span>Parar y autoobservarte.</span></li>
+          <li><b>Comprensión</b><span>Reconocer tu esencia, tus sombras y tus caminos de crecimiento.</span></li>
+          <li><b>Microacción</b><span>Llevar lo comprendido a la vida cotidiana.</span></li>
+          <li><b>Transformación</b><span>El horizonte que se abre cuando el paso es tuyo.</span></li>
+        </ol>
+      </figcaption>
+    </figure>
+    <p>Un camino en espiral: volvemos una y otra vez a la autoobservación, la base de todo camino de crecimiento. Más allá de la consulta, un acompañamiento de vos con vos, a lo largo de la vida.</p>
+    <div class="valores"><span>Profundidad</span><span>Coherencia</span><span>Transformación</span></div>
+    <p class="mapa">«El eneagrama no te define. Es el mapa que te ayuda a visibilizar aspectos de tu personalidad para conocer la energía que te arrastra.»</p>
+  </div>
+</section>
+
+<section class="enea" id="eneatipos">
+  <div class="wrap">
+    <p class="label">Los nueve eneatipos</p>
+    <h2>Nueve energías, <em>una esencia.</em></h2>
+    <p>Cada eneatipo es una manera de estar en la vida, con sus luces y sus sombras. No te define: te ayuda a reconocer la energía que te arrastra y los caminos para crecer.</p>
+    <div class="nueve">
+      <button class="tipo rv" type="button" data-n="1" style="--img:url(/assets/img/enea-1.jpg)" aria-haspopup="dialog"><span class="n">1</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Integridad</b><small>Del perfeccionismo a la alegría</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="2" style="--img:url(/assets/img/enea-2.jpg)" aria-haspopup="dialog"><span class="n">2</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Generosidad</b><small>Del servicio condicionado al altruismo</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="3" style="--img:url(/assets/img/enea-3.jpg)" aria-haspopup="dialog"><span class="n">3</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Éxito</b><small>De la imagen a la autenticidad</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="4" style="--img:url(/assets/img/enea-4.jpg)" aria-haspopup="dialog"><span class="n">4</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Creatividad</b><small>Del mundo interior a la acción</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="5" style="--img:url(/assets/img/enea-5.jpg)" aria-haspopup="dialog"><span class="n">5</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Curiosidad</b><small>De la sabiduría acumulada a la acción</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="6" style="--img:url(/assets/img/enea-6.jpg)" aria-haspopup="dialog"><span class="n">6</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Lealtad</b><small>De la lealtad a la paz interior</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="7" style="--img:url(/assets/img/enea-7.jpg)" aria-haspopup="dialog"><span class="n">7</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Entusiasmo</b><small>De la alegría dispersa a la sabiduría</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="8" style="--img:url(/assets/img/enea-8.jpg)" aria-haspopup="dialog"><span class="n">8</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Fuerza</b><small>De la justicia propia al altruismo</small><span class="mas">Conocer esta energía</span></span></button>
+      <button class="tipo rv" type="button" data-n="9" style="--img:url(/assets/img/enea-9.jpg)" aria-haspopup="dialog"><span class="n">9</span><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="90"/><polygon points="100,10 177.9,145 22.1,145"/><polygon points="157.9,31.1 130.8,184.6 188.6,84.4 42.1,31.1 69.2,184.6 11.4,84.4"/></svg><span class="nom"><b>Armonía</b><small>De la paz evitativa a la fe en sí mismo</small><span class="mas">Conocer esta energía</span></span></button>
+    </div>
+    <div class="cta-test rv">
+      <p>¿Desde qué energía estás actuando hoy?</p>
+      <a class="btn light" href="/test.html">Hacer el test</a>
+    </div>
+  </div>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-t">
+    <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+    <div class="in">
+      <div class="ph"><span></span></div>
+      <div class="tx">
+        <h3 id="ficha-t"></h3>
+        <p class="alias"></p>
+        <p class="resena"></p>
+        <dl>
+          <div><dt>Lo que la mueve</dt><dd class="motivacion"></dd></div>
+          <div><dt>Su camino de crecimiento</dt><dd class="transformacion"></dd></div>
+        </dl>
+        <p class="nota">No te define: es una foto de este momento de tu vida y una invitación a mirarte.</p>
+        <div class="ctas">
+          <a class="btn" href="/test.html">Hacer el test</a>
+          <a class="btn alt wa-lectura" href="https://wa.me/5491149169532" target="_blank" rel="noopener">Quiero una lectura</a>
+        </div>
+        <div class="nav"><button class="prev" type="button">← Anterior</button><button class="next" type="button">Siguiente →</button></div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<section class="cielo" id="sesiones">
+  <div class="wrap">
+    <div class="sesHead">
+      <div>
+        <p class="label">Sesiones uno a uno</p>
+        <h2>En la luz de <em>tu esencia</em></h2>
+        <p>Dos puertas de entrada con un mismo tronco. Si llegás con una pregunta sobre vos, entrás por el eneagrama. Si traés un síntoma físico o una cuestión emocional entrelazada con tu historia, entrás por la biodecodificación, y el eneagrama llega después.</p>
+      </div>
+      <div class="frame rv"><img src="/assets/img/sesiones.jpg" alt="Verónica Gil escribiendo en su escritorio" width="900" height="1599" loading="lazy"></div>
+    </div>
+
+    <div class="puertas">
+      <div class="card rv" id="lectura">
+        <p class="label">Entrada por el eneagrama</p>
+        <h3>Sesión de lectura de bioeneagrama</h3>
+        <div class="meta">Un encuentro de dos horas aproximadamente · presencial o virtual</div>
+        <p>Una mirada sobre tu esencia y tu momento actual. Antes del encuentro completás el formulario de autoidentificación y unas preguntas iniciales, y con eso preparo tu lectura.</p>
+        <div class="steps">
+          <div><b>Apertura</b>15 min · qué es y para qué sirve</div>
+          <div><b>Lectura</b>45 min · tu mapa personal</div>
+          <div><b>Intercambio</b>30–40 min · preguntas y resonancias</div>
+          <div><b>Integración</b>15 min · movimientos para tu vida diaria</div>
+        </div>
+        <p><b>Te llevás</b> tu mapa personal del eneagrama y la síntesis de la sesión.</p>
+        <div class="inv"><a class="btn alt" href="https://wa.me/5491149169532" data-wa="Hola Verónica, quiero consultar por la sesión de lectura de bioeneagrama.">Consultar</a></div>
+      </div>
+
+      <div class="card rv" id="proceso">
+        <p class="label">Entrada por el eneagrama</p>
+        <h3>Proceso de acompañamiento</h3>
+        <div class="meta">4 encuentros · unos 2 meses</div>
+        <p>Para llevar lo que comprendés de vos a la vida cotidiana, con tiempo entre un encuentro y otro para que la vida suceda.</p>
+        <div class="steps">
+          <div><b>1 · Lectura</b>Tu mapa personal y tu esencia</div>
+          <div><b>2 · Proyecto y sentido</b><!-- PENDIENTE: descripción del encuentro 2 --></div>
+          <div><b>3 · Movimientos</b>Lo que pusiste en práctica</div>
+          <div><b>4 · Transformación</b>Tus tomas de consciencia</div>
+        </div>
+        <p>Entre encuentros acompaño tus microacciones con recursos concretos: series, libros, frases y podcasts.</p>
+        <div class="inv"><a class="btn alt" href="https://wa.me/5491149169532" data-wa="Hola Verónica, quiero consultar por el proceso de acompañamiento de cuatro encuentros.">Consultar</a></div>
+      </div>
+
+      <div class="card rv" id="cuerpo" style="grid-column:1/-1">
+        <p class="label">Entrada por la biodecodificación</p>
+        <h3>Cuando el cuerpo viene hablando</h3>
+        <div class="meta">Proceso · marco que acordamos al comenzar · encuentros cada 15 a 30 días</div>
+        <p><em>«El cuerpo viene hablando desde toda la vida, y viene hablando con mucha coherencia.»</em> El camino empieza por el cuerpo: armamos el mapa de tus síntomas y tus vínculos, trabajamos con líneas de tiempo para expresar lo que quedó sin decir, y con actos simbólicos que sellan lo aprendido. Cuando llega el momento de mirar tu esencia, la energía que te arrastra, llega el eneagrama.</p>
+        <div class="inv"><a class="btn alt" href="https://wa.me/5491149169532" data-wa="Hola Verónica, quiero consultar por el acompañamiento desde la biodecodificación.">Consultar</a></div>
+      </div>
+    </div>
+    <p class="note">Es un acompañamiento complementario a tu atención médica y psicológica.</p>
+
+    <div class="comenzar">
+      <div class="rv"><b>1</b>Escribime y contame qué te trae.</div>
+      <div class="rv"><b>2</b>Conversamos qué camino es el tuyo.</div>
+      <div class="rv"><b>3</b>Te envío los primeros materiales para preparar el encuentro.</div>
+      <div class="rv"><b>4</b>Acordamos fecha y modalidad.</div>
+    </div>
+    <div class="comenzar-cta"><a class="btn" href="https://wa.me/5491149169532" data-wa="Hola Verónica, vi tu web y quiero contarte qué me trae.">Contame qué te trae</a></div>
+  </div>
+</section>
+
+<section class="lila" id="talleres">
+  <div class="wrap">
+    <div class="two rev">
+      <div>
+        <p class="label">Procesos grupales</p>
+        <h2>Talleres y <em>encuentros</em></h2>
+        <p>Espacios de encuentro, exploración y desarrollo de la consciencia, para recorrer en grupo lo que el eneagrama y la biodecodificación nos muestran.</p>
+      </div>
+      <div class="frame rv" style="aspect-ratio:1/1;border-radius:16px;max-width:420px"><img src="/assets/img/talleres.jpg" alt="Verónica Gil entre flores lilas" width="900" height="1599" loading="lazy" style="object-position:50% 25%"></div>
+    </div>
+    <div class="tall">
+      <div class="card rv"><h3>Talleres presenciales</h3><p>Encuentros vivenciales para mirarte junto a otros.</p><p><b>Talleres personalizados, hechos a tu medida o a la de tu grupo.</b></p><div class="inv"><a class="btn alt" href="https://wa.me/5491149169532" data-wa="Hola Verónica, quiero consultar por el armado de un taller presencial.">Consultá por el armado de tu taller</a></div></div>
+      <div class="card rv"><h3>Talleres online y webinars</h3><p>Una primera mirada al eneagrama desde donde estés.</p><!-- PENDIENTE: próximas fechas de talleres online --><div class="inv"><a class="btn alt" href="https://wa.me/5491149169532" data-wa="Hola Verónica, quiero que me avises de las próximas fechas de talleres online.">Avisame de las próximas fechas</a></div></div>
+      <div class="card rv"><h3>Equipos y organizaciones</h3><p>El mismo contenido, pensado para equipos de trabajo.</p><p><b>Servicios personalizados, diseñados para cada requerimiento.</b></p><div class="inv"><a class="btn alt" href="https://wa.me/5491149169532" data-wa="Hola Verónica, quiero consultar por un taller para mi equipo u organización.">Contactate para armar el tuyo</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="test" id="test">
+  <div class="wrap two rev">
+    <div>
+      <p class="label">Test Bio Eneagrama</p>
+      <h2>Un mapa de autoconocimiento, <em>no una etiqueta.</em></h2>
+      <blockquote>Este resultado no define quién sos. Refleja desde dónde estás observando, sintiendo y actuando hoy.</blockquote>
+      <p>Respondé con sinceridad, a tu ritmo, y recibí tu resultado por correo. Es una primera puerta para empezar a mirarte.</p>
+      <ul class="facts"><li>Gratuito</li><li>A tu ritmo</li><li>Resultado por correo</li></ul>
+      <div class="ctas">
+        <a class="btn" href="/test.html">Hacer el test</a>
+        <a class="btn alt" href="#lectura">Ver la sesión de lectura</a>
+      </div>
+    </div>
+    <div class="frame rv"><img src="/assets/img/libro.jpg" alt="Manos sosteniendo un libro de eneagrama sobre el pasto" width="720" height="1143" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="bienv" id="bienvenida">
+  <div class="wrap two">
+    <div class="frame rv" style="aspect-ratio:3/4;border-radius:16px"><img src="/assets/img/campo2.jpg" alt="Cuatro personas de pie en el campo bajo un cielo enorme, con caballos y un perro blanco" width="900" height="1200" loading="lazy" style="object-position:50% 60%"></div>
+    <div>
+      <p class="label">Cómo empezó esta página</p>
+      <h2>Dar <em>el paso</em></h2>
+      <p class="firma" style="font-family:var(--serif);font-style:italic;font-size:20px;color:var(--oliva)">Hola, soy Verónica Gil.</p>
+      <p>Para el Día de la Madre me regalaron una experiencia de introspección en contacto con caballos. Fuimos mi marido, mis hijos y yo. Ese día, frente a un arroyo, comprendí que no tengo que esperar el momento perfecto para dar el paso. Lo que necesito es animarme a fluir y mostrar todo lo que ya soy.</p>
+      <p>Con el tiempo fui aprendiendo que nuestro cuerpo y nuestra manera de estar en la vida tienen mucho para contarnos. Lo que a veces vivimos como un obstáculo puede ser una invitación a bucear en nuestro interior.</p>
+      <p>Bioeneagrama nace de esa certeza: el cuerpo nos invita a escuchar y comprender su mensaje, la personalidad nos muestra los caminos que solemos tomar, y la conciencia nos permite elegir qué paso dar para transformarnos en una versión más evolucionada de nosotros mismos.</p>
+      <p style="font-family:var(--serif);font-style:italic;font-size:20px;color:var(--marsala)">La biodecodificación y el eneagrama: dos caminos de conciencia, una sola propuesta.</p>
+      <p>Hoy elijo mostrarme. Esta página es mi primer paso. Gracias por acompañarme.</p>
+      <div class="ctas" style="margin-top:8px">
+        <a class="btn" href="/blog/dar-el-paso/">Leer la historia completa</a>
+        <a class="btn alt" href="#test">Hacer el test</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="blog">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label" style="color:var(--marsala)">Blog</p>
+        <h2 style="color:var(--marsala);margin:0">Reflexiones para <em>dar el paso</em></h2>
+      </div>
+      <a class="btn alt" href="/blog/">Ver todas las reflexiones</a>
+    </div>
+    <div class="grid" style="margin-top:32px">
+      <article class="carta rv">
+        <p class="label">Primera entrada</p>
+        <h3><a href="/blog/dar-el-paso/">Dar el paso</a></h3>
+        <p class="firma">Verónica Gil</p>
+        <p>Para el Día de la Madre me regalaron una experiencia de introspección en contacto con caballos. Ese mismo día, antes de salir al campo, había ido al kinesiólogo por mis dolores de rodilla y de cadera. Era mi cuerpo hablándome en su lenguaje biológico, y yo intentando escuchar.</p>
+        <blockquote>No tengo que esperar el momento perfecto para dar el paso. Lo que necesito es animarme a fluir y mostrar todo lo que ya soy.</blockquote>
+        <div class="fade"><p>Con esa conciencia llegué al campo. Fuimos mi marido, mis hijos y yo. Cada uno dejó de lado sus cosas, su agenda y sus compromisos para estar ahí. Ver a cada uno, con su impronta única, acompañándome en algo tan importante para mí ya era un regalo en sí mismo.</p></div>
+        <div class="ctas" style="margin-top:20px">
+          <a class="btn" href="/blog/dar-el-paso/">Seguir leyendo</a>
+          <a class="btn alt" href="/blog/">Ver todas las reflexiones</a>
+        </div>
+      </article>
+
+      <div class="side"><div class="frame" style="aspect-ratio:4/3;border-radius:20px;margin-bottom:16px"><img src="/assets/img/flores.jpg" alt="Verónica Gil entre agapantos" width="900" height="1599" loading="lazy" style="object-position:50% 35%"></div>
+      <form class="sus" novalidate>
+        <h3>Recibí las próximas reflexiones</h3>
+        <p style="font-size:16px">Si querés seguir este camino, suscribite y te llegan las próximas entregas de Bioeneagrama.</p>
+        <label for="nom">Tu nombre</label>
+        <input id="nom" name="nombre" autocomplete="given-name">
+        <label for="mail">Tu correo</label>
+        <input id="mail" name="email" type="email" autocomplete="email" inputmode="email" required>
+        <div class="hp" aria-hidden="true"><label for="web">No completar</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+        <button class="btn light" type="submit">Suscribirme</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="priv">Solo uso tu correo para enviarte las reflexiones. Podés darte de baja cuando quieras.</p>
+      </form></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark" id="contacto">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="label">Contacto</p>
+        <h2>Contame qué <em>te trae.</em></h2>
+        <p>Escribime, conversamos qué camino es el tuyo y acordamos fecha y modalidad.</p>
+        <div class="datos">
+          <div><b>WhatsApp</b><a href="https://wa.me/5491149169532" data-wa="Hola Verónica, vi tu web y quiero contarte qué me trae.">+54 9 11 4916-9532</a></div>
+          <div><b>Correo</b><a href="mailto:mverogil@gmail.com">mverogil@gmail.com</a></div>
+          <!-- PENDIENTE: Instagram -->
+        </div>
+        <div class="ctas"><a class="btn light" href="https://wa.me/5491149169532" data-wa="Hola Verónica, vi tu web y quiero contarte qué me trae.">Escribime por WhatsApp</a></div>
+      </div>
+      <div class="fotocont"><div class="frame rv" style="max-width:380px"><img src="/assets/img/celular.jpg" alt="Verónica Gil sonriendo con el celular" width="900" height="1599" loading="lazy" style="object-position:50% 30%"></div></div>
+    </div>
+    <p class="mapa" style="margin-top:56px">Bioeneagrama ilumina y acompaña. El paso lo das vos.</p>
+    <div class="firmafinal"><img src="/assets/img/logo-horiz-claro.png" alt="Bioeneagrama · Verónica Gil, con la estrella del eneagrama" width="560" height="217" loading="lazy"></div>
+    <div class="cierre">
+      <span>© <span class="anio">2026</span> Verónica Gil · Bioeneagrama</span>
+      <nav aria-label="Pie"><a href="/test.html">Test</a><a href="/blog/">Blog</a><a href="https://wa.me/5491149169532">WhatsApp</a><a href="mailto:mverogil@gmail.com">mverogil@gmail.com</a></nav>
+      <span>Fotos: Carola Pasino</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5491149169532" data-wa="Hola Verónica, vi tu web y quiero contarte qué me trae." aria-label="Escribime por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script src="/assets/js/site.js" defer></script>
 </body>
 </html>

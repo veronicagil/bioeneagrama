@@ -6,6 +6,12 @@
       "has": [{ "type": "host", "value": "bioeneagrama.vercel.app" }],
       "destination": "https://bioeneagrama.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.bioeneagrama.com" }],
+      "destination": "https://bioeneagrama.com/:path*",
+      "permanent": true
     }
   ],
   "headers": [

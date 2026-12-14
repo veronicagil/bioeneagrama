@@ -178,12 +178,12 @@ function envolver(contenido) {
     '<body style="margin:0;padding:24px 10px;background:#F6EEE3">' +
     '<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E6D6C8">' +
     contenido +
-    '<div style="padding:20px 30px 26px;text-align:center;border-top:1px solid #F0E6DA"><p style="margin:0;font-size:12px;color:#6E5B45;font-family:' + SANS + '">Bioeneagrama · Verónica Gil · <a href="https://bioeneagrama.vercel.app" style="color:#470F23">bioeneagrama.vercel.app</a></p></div>' +
+    '<div style="padding:20px 30px 26px;text-align:center;border-top:1px solid #F0E6DA"><p style="margin:0;font-size:12px;color:#6E5B45;font-family:' + SANS + '">Bioeneagrama · Verónica Gil · <a href="https://bioeneagrama.com" style="color:#470F23">bioeneagrama.com</a></p></div>' +
     '</div></body></html>';
 }
 
 var CABECERA = '<div style="background:#470F23;padding:26px 30px;text-align:center">' +
-  '<a href="https://bioeneagrama.vercel.app" style="text-decoration:none"><img src="https://bioeneagrama.vercel.app/assets/img/logo-horiz-claro.png" alt="Bioeneagrama · Verónica Gil" width="240" style="display:inline-block;width:240px;max-width:80%;height:auto;border:0"></a></div>';
+  '<a href="https://bioeneagrama.com" style="text-decoration:none"><img src="https://bioeneagrama.com/assets/img/logo-horiz-claro.png" alt="Bioeneagrama · Verónica Gil" width="240" style="display:inline-block;width:240px;max-width:80%;height:auto;border:0"></a></div>';
 
 // ── Síntesis: lo que recibe la persona (y Vero, igual, al principio de su mail) ──
 function cuerpoSintesis(sint, scoresData, conSimbolo) {
@@ -242,7 +242,7 @@ function cuerpoSintesis(sint, scoresData, conSimbolo) {
     '<p style="' + P + '">En una consulta individual se desarrollan en profundidad aspectos como: las luces y sombras de tus energías más sobresalientes y de las menos marcadas, tu manera de posicionarte ante los conflictos, tu manera de liderar y, sobre todo, tus caminos de crecimiento para desarrollar esas energías que te completan y te permiten avanzar en tu camino de evolución.</p>' +
     '<p style="' + P + '">Podrás conectar con el sentido más profundo de tu vida y visualizar cuál es tu propósito para, desde ahí, vivir una vida más plena y más expansiva.</p>' +
     '<p style="' + P + ';font-weight:bold">Estás a un paso de entrar en este camino profundo que es la Lectura de Eneagrama, más allá del test.</p>' +
-    '<a href="https://bioeneagrama.vercel.app/cuestionario.html" style="display:block;padding:14px 18px;' + BOTON + ';text-decoration:none;border-radius:999px;font-weight:bold;font-size:15px;font-family:' + SANS + '">Profundizar mi lectura en consulta individual</a>' +
+    '<a href="https://bioeneagrama.com/cuestionario.html" style="display:block;padding:14px 18px;' + BOTON + ';text-decoration:none;border-radius:999px;font-weight:bold;font-size:15px;font-family:' + SANS + '">Profundizar mi lectura en consulta individual</a>' +
     '<a href="' + waProceso + '" style="display:block;margin-top:10px;padding:12px 18px;border:2px solid ' + VIOLETA + ';color:' + VIOLETA + ';text-decoration:none;border-radius:999px;font-weight:bold;font-size:14px;font-family:' + SANS + '">Quiero hacer un proceso a partir del Eneagrama</a>' +
     '<p style="margin:14px 0 0;font-size:12px;line-height:1.5;color:' + TINTA3 + ';font-family:' + SANS + '">Al solicitar tu consulta vas a completar un cuestionario personal; tus respuestas me llegan a mverogil@gmail.com. La consulta es arancelada y se reserva con el 50% de seña.</p>' +
     '</div>' +

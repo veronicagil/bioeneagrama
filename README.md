@@ -45,7 +45,7 @@ En Vercel → Settings → Environment Variables, agrega estas variables:
 Una vez desplegado, el test estará disponible en:
 `https://<nombre-proyecto>.vercel.app/test.html`
 
-> Nota: el enlace exacto depende del nombre del proyecto en Vercel. Si usas `bioeneagrama` como nombre de proyecto, será `https://bioeneagrama.vercel.app/test.html`.
+> Nota: el enlace exacto depende del nombre del proyecto en Vercel. Si usas `bioeneagrama` como nombre de proyecto, será `https://bioeneagrama.com/test.html`.
 
 ## Cambiar PIN de lectura profunda
 

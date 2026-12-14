@@ -1,32 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Red+Hat+Display:wght@400;500;600;700&display=swap');
 
-/* Paleta D · Lila, rosa y energía (guía de identidad visual).
-   Violeta profundo #472E56 · Lila #E3CCFF · Naranja #FF6634 · Rosa pétalo #FFCFE7 · Rosa #FCB6D0 · Arena #F6EDDE.
-   El naranja puro no se usa para texto chico (no alcanza contraste): para letras va el naranja tostado. */
 :root {
-  --bg: #F6EDDE;          /* arena */
-  --bg2: #EEE0F8;         /* lila muy suave */
+  /* Misma paleta que la web (bioeneagrama.vercel.app): marsala, crema, lila, cielo, naranja, eucalipto, oliva.
+     Los nombres de variables quedan como antes para no tocar el resto del archivo. */
+  --bg: #F6EEE3;          /* crema */
+  --bg2: #FFFAF4;         /* crema clara */
   --card: #FFFFFF;
-  --dark: #2A1A35;
-  --violet: #472E56;      /* violeta profundo */
-  --violet-l: #7A5A92;
+  --dark: #2A0912;        /* tinta */
+  --violet: #470F23;      /* marsala */
+  --violet-l: #7A3A52;    /* marsala suave */
   --violet-bg: #E3CCFF;   /* lila */
   --fucsia: #B83E1A;      /* naranja tostado: acentos de texto */
   --fucsia-l: #FF6634;    /* naranja */
   --fucsia-bg: #FFE0D3;   /* naranja muy suave */
-  --rosa: #FCB6D0;
-  --rosa-petalo: #FFCFE7;
-  --ciruela: #8B1D5A;     /* puente entre naranja y violeta en los degradés */
-  --text: #2A1A35;
-  --sub: #472E56;
-  --muted: #6B5A78;
-  --border: #DCC8EE;
-  /* Degradés según el mensaje */
-  --grad-marca: linear-gradient(135deg, #E8552A 0%, #8B1D5A 50%, #472E56 100%);  /* encabezados y botón principal (texto blanco) */
-  --grad-calido: linear-gradient(135deg, #CC4420, #8B1D5A);                       /* llamados a la acción */
-  --grad-profundo: linear-gradient(135deg, #472E56, #7A5A92);                     /* lo introspectivo */
-  --grad-suave: linear-gradient(135deg, #FFCFE7, #E3CCFF);                        /* cajas de mensaje (texto oscuro) */
-  --grad-avance: linear-gradient(90deg, #472E56, #8B1D5A 55%, #FF6634);           /* barra de progreso */
+  --rosa: #E7A3C8;
+  --rosa-petalo: #F3DDEB;
+  --ciruela: #5E1830;     /* marsala intermedio */
+  --text: #2A0912;
+  --sub: #470F23;
+  --muted: #6E5B45;       /* oliva oscuro, legible en texto chico */
+  --border: #E6D6C8;
+  --cielo: #D8E9EF;
+  --euca: #8DA79E;
+  --oliva: #887249;
+  /* Fondos lisos como en la web */
+  --grad-marca: linear-gradient(135deg, #470F23 0%, #470F23 100%);
+  --grad-calido: linear-gradient(135deg, #470F23, #5E1830);
+  --grad-profundo: linear-gradient(135deg, #470F23, #6B2A44);
+  --grad-suave: linear-gradient(135deg, #D8E9EF, #E3CCFF);
+  --grad-avance: linear-gradient(90deg, #470F23, #8B3A4F 55%, #FF6634);
   --verde: #1B7A3E;
   --verde-l: #4CAF50;
   --rojo: #C62828;
@@ -36,7 +38,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -52,7 +54,7 @@ body::before {
   transform: translate(-50%, -50%);
   width: 340px;
   height: 340px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='74' fill='none' stroke='%23472E56' stroke-width='2'/%3E%3Cpolygon points='100,26 164.1,137 35.9,137' fill='none' stroke='%23472E56' stroke-width='1.5'/%3E%3Cpolyline points='147.6,43.3 125.3,169.5 172.9,87.1 52.4,43.3 74.7,169.5 27.1,87.1 147.6,43.3' fill='none' stroke='%23472E56' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='74' fill='none' stroke='%23470F23' stroke-width='2'/%3E%3Cpolygon points='100,26 164.1,137 35.9,137' fill='none' stroke='%23470F23' stroke-width='1.5'/%3E%3Cpolyline points='147.6,43.3 125.3,169.5 172.9,87.1 52.4,43.3 74.7,169.5 27.1,87.1 147.6,43.3' fill='none' stroke='%23470F23' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: contain;
   opacity: 0.07;
@@ -60,7 +62,7 @@ body::before {
   z-index: -1;
 }
 
-h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; }
 
 .container {
   max-width: 600px;
@@ -110,7 +112,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 .progress-bar-track {
   height: 14px;
-  background: rgba(71,46,86,0.12);
+  background: rgba(71,15,35,0.12);
   border-radius: 999px;
   overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.22);
@@ -214,7 +216,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 
 .enea-res-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.35rem;
   color: var(--violet);
   margin: 0 0 2px;
@@ -257,7 +259,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 
 .devolucion-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.2rem;
   line-height: 1.15;
   font-weight: 600;
@@ -295,7 +297,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 .devolucion em { color: var(--fucsia); font-style: normal; font-weight: 600; }
 
 .grupo-media {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-size: 0.8rem;
   font-weight: 400;
   color: var(--muted);
@@ -308,7 +310,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
   padding: 24px;
   margin: 16px 0;
   border: 1px solid var(--border);
-  box-shadow: 0 2px 12px rgba(71,46,86,0.06);
+  box-shadow: 0 2px 12px rgba(71,15,35,0.06);
 }
 
 /* BUTTONS */
@@ -316,7 +318,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
   display: block;
   padding: 14px 28px;
   border-radius: 12px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
@@ -369,7 +371,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
   justify-content: center;
   gap: 8px;
   transition: all 0.15s;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
 }
 
 .btn-si {
@@ -405,7 +407,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 
 .question-text {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.45rem;
   line-height: 1.5;
   color: var(--text);
@@ -431,7 +433,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 
 /* RESULTS */
 .results-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.6rem;
   color: var(--violet);
   margin-bottom: 4px;
@@ -455,7 +457,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 
 .grupo-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.15rem;
   color: var(--sub);
   margin: 20px 0 10px;
@@ -480,7 +482,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 
 .tipo-nombre {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.15rem;
   font-weight: 600;
   display: flex;
@@ -498,7 +500,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
   color: #fff;
   border-radius: 50%;
   font-size: 0.75rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-weight: 600;
   flex-shrink: 0;
 }
@@ -526,14 +528,14 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 }
 
 .mini-bar-luz {
-  background: linear-gradient(90deg, #CC4420, #FF6634);
+  background: linear-gradient(90deg, #470F23, #FF6634);
   height: 100%;
   border-radius: 3px 0 0 3px;
   transition: flex 0.3s;
 }
 
 .mini-bar-sombra {
-  background: linear-gradient(90deg, #472E56, #7A5A92);
+  background: linear-gradient(90deg, #470F23, #7A3A52);
   height: 100%;
   border-radius: 0 3px 3px 0;
   transition: flex 0.3s;
@@ -569,7 +571,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
   border-radius: 14px;
   padding: 22px 20px;
   text-align: center;
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-size: 1.05rem;
   color: var(--sub);
@@ -592,7 +594,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
 .pregunta-wrap { margin-bottom: 22px; }
 
 .pregunta-label {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.1rem;
   color: var(--dark);
   margin-bottom: 8px;
@@ -612,7 +614,7 @@ h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
   width: 26px;
   height: 26px;
   font-size: 0.72rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-weight: 600;
   flex-shrink: 0;
   margin-top: 1px;
@@ -624,7 +626,7 @@ textarea.campo {
   border: 1.5px solid var(--border);
   border-radius: 10px;
   padding: 12px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-size: 0.95rem;
   color: var(--text);
   background: #fff;
@@ -681,7 +683,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
   border-radius: 12px;
   outline: none;
   margin-bottom: 16px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   color: var(--dark);
 }
 
@@ -696,7 +698,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 .lectura-seccion { margin-bottom: 28px; }
 
 .lectura-seccion-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.3rem;
   color: var(--violet);
   border-bottom: 2px solid var(--border);
@@ -750,7 +752,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
   padding: 8px 2px;
   font-size: 0.95rem;
   outline: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   color: var(--dark);
 }
 
@@ -789,7 +791,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .landing-hero .tagline {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.3rem;
   color: var(--sub);
   font-style: italic;
@@ -835,7 +837,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 .feature-icon { font-size: 1.8rem; margin-bottom: 8px; }
 
 .feature-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1rem;
   color: var(--violet);
   font-weight: 600;
@@ -903,7 +905,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .res-filosofia-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.2rem;
   line-height: 1.15;
   color: var(--fucsia);
@@ -974,7 +976,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .res-profundizar-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.7rem;
   font-weight: 600;
   color: var(--fucsia);
@@ -1025,7 +1027,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 .modal-prof {
   position: fixed;
   inset: 0;
-  background: rgba(42, 26, 53, 0.6);
+  background: rgba(42,9,18, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1046,7 +1048,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
   max-height: 90vh;
   overflow-y: auto;
   text-align: center;
-  box-shadow: 0 12px 40px rgba(71, 46, 86, 0.35);
+  box-shadow: 0 12px 40px rgba(71,15,35, 0.35);
 }
 
 .modal-prof-cerrar {
@@ -1081,7 +1083,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .res-cierre-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.7rem;
   color: #fff;
   font-weight: 600;
@@ -1138,7 +1140,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .loading-logro {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.6rem;
   font-weight: 600;
   color: var(--violet);
@@ -1165,7 +1167,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .loading-texto {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.3rem;
   color: var(--sub);
   font-style: italic;
@@ -1200,7 +1202,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
   border: none;
   color: var(--muted);
   font-size: 0.88rem;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   cursor: pointer;
   padding: 8px 20px;
   border-radius: 20px;
@@ -1217,7 +1219,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .email-tagline {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.45rem;
   font-weight: 600;
   color: var(--dark);
@@ -1247,7 +1249,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .email-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 2rem;
   color: var(--violet);
   margin-bottom: 10px;
@@ -1280,7 +1282,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
   padding: 13px 14px;
   border: 1.5px solid var(--border);
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-size: 1rem;
   color: var(--text);
   background: #fff;
@@ -1313,11 +1315,11 @@ textarea.campo:focus { border-color: var(--violet-l); }
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
 }
 
 .dev-nombre {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.6rem;
   color: #fff;
   font-weight: 600;
@@ -1337,7 +1339,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .dev-texto {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.32rem;
   font-weight: 600;
   line-height: 1.75;
@@ -1403,7 +1405,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .dev-teaser-titulo {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.15rem;
   color: var(--violet);
   font-weight: 600;
@@ -1428,7 +1430,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
   width: 100%;
   padding: 14px 28px;
   border-radius: 12px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Red Hat Display', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
@@ -1454,7 +1456,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 }
 
 .res-cierre-final {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--violet);
@@ -1469,11 +1471,11 @@ textarea.campo:focus { border-color: var(--violet-l); }
 .fin {
   background: var(--card); border-radius: 6px; margin-top: 32px;
   padding: 48px clamp(20px, 6vw, 44px); text-align: center;
-  box-shadow: 0 18px 50px -30px rgba(71, 46, 86, 0.35);
+  box-shadow: 0 18px 50px -30px rgba(71,15,35, 0.35);
 }
 .fin-firma { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fucsia); font-weight: 600; margin-bottom: 14px; }
 .fin-texto {
-  font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(1.9rem, 7vw, 2.5rem);
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 7vw, 2.5rem);
   line-height: 1.2; color: var(--violet); text-wrap: balance;
 }
 .enea-oculto { position: absolute; left: -10000px; top: 0; width: 420px; }
@@ -1482,8 +1484,8 @@ textarea.campo:focus { border-color: var(--violet-l); }
 .lc-facetas { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 10px 0 14px; }
 .lc-facetas dt { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--fucsia); padding-top: 3px; }
 .lc-facetas dd { margin: 0; min-width: 0; }
-.lc-pregunta { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--violet); border-left: 2px solid var(--fucsia); padding-left: 14px; }
-.lc-cita { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; text-align: center; margin-top: 16px; }
+.lc-pregunta { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--violet); border-left: 2px solid var(--fucsia); padding-left: 14px; }
+.lc-cita { font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; text-align: center; margin-top: 16px; }
 @media (max-width: 480px) { .lc-facetas { grid-template-columns: 1fr; } }
 
 /* ══════════════════════════════════════════════
@@ -1492,7 +1494,7 @@ textarea.campo:focus { border-color: var(--violet-l); }
 #question-card, .email-card, .fin { border-top: 5px solid var(--fucsia-l); }
 .email-titulo, .question-text, .fin-texto, .loading-logro { color: var(--violet); }
 .btn-si { background: #fff; border-color: var(--fucsia-l); color: var(--fucsia); }
-.btn-si.selected { background: linear-gradient(135deg, #E8552A, #B83E1A); border-color: #B83E1A; color: #fff; }
+.btn-si.selected { background: linear-gradient(135deg, #FF6634, #B83E1A); border-color: #B83E1A; color: #fff; }
 .btn-no { background: #fff; border-color: var(--violet); }
 .btn-no.selected { background: var(--grad-profundo); }
 .progress-bar-track { background: var(--violet-bg); }
@@ -1515,3 +1517,18 @@ textarea.campo:focus { border-color: var(--violet-l); }
 .cues-turno-titulo { font-size: 2rem; font-weight: 600; color: var(--violet); margin-bottom: 12px; line-height: 1.2; }
 .cues-turno-texto { font-size: 1rem; line-height: 1.7; color: var(--text); margin-bottom: 22px; }
 .cues-turno-nota { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+
+/* ===== Encabezado con el logo de la web ===== */
+.site-header { padding: 22px 16px 20px; }
+.site-header .hdr-logo { display: inline-block; border-radius: 8px; }
+.site-header .hdr-logo img { display: block; width: min(260px, 70vw); height: auto; margin: 0 auto; }
+.site-header .hdr-logo.sm img { width: 52px; margin-bottom: 8px; }
+.site-header .hdr-logo:focus-visible, .btn:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #FF6634; outline-offset: 3px; }
+.site-header .subtitle { color: #E3CCFF; font-size: 0.9rem; letter-spacing: 0.02em; margin-top: 6px; }
+.site-header h1 { font-weight: 500; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ===== Botones redondeados como en la web ===== */
+.btn, .btn-si, .btn-no, .btn-profundizar, .btn-profundizar-alt { border-radius: 999px; }
+.btn-primary:hover { opacity: 1; background: #5E1830; }
+.progress-bar-wrap { max-width: 600px; margin: 14px auto 0; padding: 0 16px; }

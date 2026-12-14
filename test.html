@@ -8,15 +8,18 @@
   <meta property="og:description" content="Test de autoconocimiento basado en el Eneagrama · Vero Gil">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bioeneagrama.vercel.app/test.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#470F23">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="site-header">
-  <h1>Bio Eneagrama</h1>
-  <div class="subtitle">Vero Gil</div>
-  <span class="badge-vg">VG · Vero Gil</span>
+  <a class="hdr-logo" href="/" aria-label="Ir a la web de Bioeneagrama"><img src="/assets/img/logo-horiz-claro.png" alt="Bioeneagrama · Verónica Gil" width="300" height="116"></a>
+  <h1 class="sr-only">Test Bio Eneagrama</h1>
+  <div class="subtitle">Test de autoconocimiento</div>
 </header>
 
 <!-- SECCIÓN EMAIL -->
@@ -25,7 +28,7 @@
     <h2 class="email-titulo">Bio Eneagrama</h2>
     <p class="email-tagline">¿Querés realizar un test para conocerte más profundamente?</p>
     <p class="email-note">Este resultado no define quién sos. Es una fotografía del momento actual que refleja desde dónde estás observando, sintiendo y actuando hoy.</p>
-    <p style="text-align:center;font-size:0.85rem;color:var(--muted);font-family:sans-serif;margin:0 0 4px;line-height:1.6">Este test te tomará un tiempo aproximado de 10 minutos, dependiendo de tu ritmo personal para responder.</p>
+    <p style="text-align:center;font-size:0.85rem;color:var(--muted);margin:0 0 4px;line-height:1.6">Este test te tomará un tiempo aproximado de 10 minutos, dependiendo de tu ritmo personal para responder.</p>
     <p class="email-autor">Vero Gil</p>
     <div class="email-divider"></div>
     <div class="campo-wrap">
@@ -87,7 +90,7 @@
 
   <!-- BOTÓN DE PRUEBA — solo aparece abriendo test.html?prueba -->
   <div id="prueba-wrap" class="hidden" style="text-align:center; margin:12px 0 0">
-    <button onclick="autocompletar()" style="padding:8px 20px;background:#f0f0f0;border:2px dashed #aaa;border-radius:20px;font-size:0.82rem;color:#666;cursor:pointer;font-family:'DM Sans',sans-serif;">
+    <button onclick="autocompletar()" style="padding:8px 20px;background:#f0f0f0;border:2px dashed #aaa;border-radius:20px;font-size:0.82rem;color:#666;cursor:pointer;font-family:inherit;">
       ⚡ Saltear test (prueba)
     </button>
   </div>
@@ -129,7 +132,7 @@
         <defs>
           <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#FF6634"/>
-            <stop offset="100%" stop-color="#472E56"/>
+            <stop offset="100%" stop-color="#470F23"/>
           </linearGradient>
         </defs>
         <circle cx="100" cy="100" r="74" fill="none" stroke="url(#lg)" stroke-width="2"/>

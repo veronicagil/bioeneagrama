@@ -49,22 +49,22 @@ function renderEnea(containerId, scores, media, showLabels) {
     let color, size;
 
     if (t === maxT)      { color = '#FF6634'; size = 5; }
-    else if (t === minT) { color = '#472E56'; size = 3; }
-    else if (totals[t] >= media) { color = '#E8552A'; size = 3.5; }
+    else if (t === minT) { color = '#470F23'; size = 3; }
+    else if (totals[t] >= media) { color = '#FF6634'; size = 3.5; }
     else                 { color = '#C9B3E6'; size = 2.2; }
 
     points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size}" fill="${color}"/>`;
   }
 
   const mediaText = media > 0
-    ? `<text x="${CX}" y="${CY + 5}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="600" fill="url(#mg${containerId})">⌀ ${media.toFixed(1)}</text>`
+    ? `<text x="${CX}" y="${CY + 5}" text-anchor="middle" font-family="Red Hat Display, sans-serif" font-size="10" font-weight="600" fill="url(#mg${containerId})">⌀ ${media.toFixed(1)}</text>`
     : '';
 
   el.innerHTML = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <defs>
     <linearGradient id="mg${containerId}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E8552A"/>
-      <stop offset="100%" stop-color="#472E56"/>
+      <stop offset="0%" stop-color="#FF6634"/>
+      <stop offset="100%" stop-color="#470F23"/>
     </linearGradient>
   </defs>
   ${circle}
@@ -77,7 +77,7 @@ function renderEnea(containerId, scores, media, showLabels) {
 // Símbolo grande de resultados: puntaje de cada tipo en su vértice + nombre alrededor
 function buildEneaResultados(containerId, scores, media) {
   const CX = 100, CY = 100, RC = 70;
-  const FONT = 'DM Sans, Helvetica, Arial, sans-serif';
+  const FONT = 'Red Hat Display, Helvetica, Arial, sans-serif';
 
   const totals = {};
   let maxVal = -1, minVal = 21, maxT = 1, minT = 1;
@@ -104,10 +104,10 @@ function buildEneaResultados(containerId, scores, media) {
     const [x, y] = typeXY(t, CX, CY, RC);
     const esMax = totals[t] === maxVal; // la (o las) más marcadas llevan un halo: tendencia hacia la esencia
     let color;
-    if (esMax)                    color = '#E8552A';
-    else if (t === minT)          color = '#472E56';
-    else if (totals[t] >= media)  color = '#E8552A';
-    else                          color = '#7A5A92';
+    if (esMax)                    color = '#FF6634';
+    else if (t === minT)          color = '#470F23';
+    else if (totals[t] >= media)  color = '#FF6634';
+    else                          color = '#7A3A52';
     const r = esMax ? 13 : 10;
 
     if (esMax) points += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="19" fill="#FF6634" fill-opacity="0.16" stroke="#FF6634" stroke-width="2"/>`;
@@ -123,19 +123,19 @@ function buildEneaResultados(containerId, scores, media) {
     const dy = sin > 0.3 ? 8 : sin < -0.3 ? -2 : 3;
     const nombre = (typeof TIPOS !== 'undefined' && TIPOS[t]) ? TIPOS[t].nombre.replace(/^El /, '') : '';
 
-    labels += `<text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-family="${FONT}" font-size="8.5" font-weight="${esMax ? 700 : 600}" fill="${esMax ? '#B83E1A' : '#472E56'}">${t} · ${nombre}</text>`;
+    labels += `<text x="${lx.toFixed(1)}" y="${(ly + dy).toFixed(1)}" text-anchor="${anchor}" font-family="${FONT}" font-size="8.5" font-weight="${esMax ? 700 : 600}" fill="${esMax ? '#B83E1A' : '#470F23'}">${t} · ${nombre}</text>`;
   }
 
   const mediaText = media > 0
-    ? `<text x="${CX}" y="${CY - 4}" text-anchor="middle" font-family="${FONT}" font-size="7.5" font-weight="700" fill="#6B5A78" letter-spacing="1.2">MEDIA</text>` +
+    ? `<text x="${CX}" y="${CY - 4}" text-anchor="middle" font-family="${FONT}" font-size="7.5" font-weight="700" fill="#6E5B45" letter-spacing="1.2">MEDIA</text>` +
       `<text x="${CX}" y="${CY + 13}" text-anchor="middle" font-family="${FONT}" font-size="17" font-weight="700" fill="url(#mg${containerId})">${fmtMedia(media)}</text>`
     : '';
 
   return `<svg viewBox="-55 -12 310 226" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
   <defs>
     <linearGradient id="mg${containerId}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E8552A"/>
-      <stop offset="100%" stop-color="#472E56"/>
+      <stop offset="0%" stop-color="#FF6634"/>
+      <stop offset="100%" stop-color="#470F23"/>
     </linearGradient>
   </defs>
   <circle cx="${CX}" cy="${CY}" r="${RC}" fill="none" stroke="#CBB4E3" stroke-width="1.5"/>

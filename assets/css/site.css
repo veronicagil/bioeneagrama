@@ -65,7 +65,10 @@ nav.menu .mob{display:none}
 
 /* ---------- portada ---------- */
 .intro{background:var(--marsala);display:grid;place-items:center;padding:clamp(56px,10vw,110px) 20px;position:relative}
-.intro img{width:min(300px,62%);height:auto}
+.intro{gap:clamp(28px,4vw,40px);padding-bottom:clamp(84px,11vw,120px)}
+.intro img{height:auto}
+.intro .vg{width:min(220px,48%)}
+.intro .bioenea{width:min(440px,86%)}
 .intro .down{position:absolute;bottom:22px;left:50%;translate:-50% 0;color:var(--lila);opacity:.8;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .intro .down svg{width:22px;height:22px;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}

@@ -178,7 +178,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .rumbo li.fin.on::before{background:var(--marsala);border-color:var(--marsala);color:var(--crema)}
 .rumbo li.fin.on{border-top-color:var(--marsala)}
 @media(max-width:760px){.rumbo{grid-template-columns:1fr;gap:10px}.rumbo li{padding-top:10px}.rumbo span{display:none}.rumbo li::before{grid-row:auto}.rumbo li{align-items:center}}
-.queGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(32px,6vw,80px);align-items:center}
+.queGrid{max-width:760px}
 @media(max-width:760px){.queGrid{grid-template-columns:1fr}.lineal{order:-1;width:110px;justify-self:start;margin-bottom:-8px}}
 .queenea .label{color:var(--marsala)}
 .queenea h2 em{color:#B83E1A}

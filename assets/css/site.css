@@ -149,7 +149,16 @@ section{padding:clamp(64px,9vw,112px) 0}
 .metodo .star polygon,.metodo .star circle{stroke:var(--lila)}
 .metodo .logo{width:min(360px,80%);margin-bottom:36px}
 .intro+.metodo{border-top:1px solid rgba(227,204,255,.18)}
-.queenea{background:var(--cielo)}
+.queenea{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 70% at 82% 45%,#efe3ff 0%,rgba(239,227,255,0) 70%),linear-gradient(180deg,var(--cielo) 0%,#e6f0f2 100%)}
+.queenea>.wrap{position:relative}
+/* El símbolo, sugerido: líneas finas que se dibujan al llegar */
+.simbStar{width:min(620px,60vw);right:-90px;top:50%;translate:0 -50%;opacity:.45}
+.simbStar circle,.simbStar polygon{stroke:var(--naranja);stroke-opacity:.8;stroke-width:.8;stroke-dasharray:1;stroke-dashoffset:0}
+.js .simbStar.rv:not(.in) circle,.js .simbStar.rv:not(.in) polygon{stroke-dashoffset:1}
+.js .simbStar circle,.js .simbStar polygon{transition:stroke-dashoffset 2.8s ease}
+.js .simbStar polygon:nth-of-type(1){transition-delay:.6s}.js .simbStar polygon:nth-of-type(2){transition-delay:1.2s}
+@media(max-width:760px){.simbStar{width:420px;right:-170px;top:120px;translate:none;opacity:.35}}
+@media(prefers-reduced-motion:reduce){.js .simbStar circle,.js .simbStar polygon{transition:none;stroke-dashoffset:0}}
 /* Títulos grandes, como en el manual: Playfair regular, segunda línea en cursiva */
 .titulo{font-weight:400;font-size:clamp(54px,9vw,112px);line-height:.95;letter-spacing:-.01em;color:var(--marsala);margin:0 0 .18em;hyphens:manual}
 .titulo.largo{font-size:clamp(38px,6.2vw,84px)}
@@ -165,7 +174,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .rumbo li.hecho{border-color:var(--marsala);color:var(--marsala)}
 .rumbo li.on{background:var(--naranja);border-color:var(--naranja);color:#2a0912}
 .rumbo li.fin.on{background:var(--marsala);border-color:var(--marsala);color:var(--crema)}
-.queGrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,80px);align-items:center}
+.queGrid{max-width:680px}
 .simbolo{margin:0;text-align:center}
 .simbolo svg{width:100%;max-width:380px;height:auto}
 .simbolo .nums text{font-family:var(--serif);font-size:15px;fill:var(--marsala);text-anchor:middle}
@@ -176,7 +185,7 @@ section{padding:clamp(64px,9vw,112px) 0}
 .queenea .lead{margin:0 0 18px;max-width:56ch;font-family:var(--sans);font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--ink)}
 .queenea p{max-width:56ch}
 .queenea .go{display:inline-block;margin-top:8px;color:var(--marsala);font-weight:600}
-.miniTest{margin:36px auto 0;max-width:620px;background:#fff;border:1px solid #4710231f;border-radius:20px;padding:22px 26px}
+.miniTest{position:relative;margin:36px 0 0;max-width:620px;background:#fff;border:1px solid #4710231f;border-radius:20px;padding:22px 26px}
 .miniTest p{margin:0 0 14px}
 .biodeco .lead{font-family:var(--sans);font-size:clamp(17px,1.6vw,19px);color:var(--ink)}
 .biodeco .go,.bio .llegada{color:var(--marsala);font-weight:600}

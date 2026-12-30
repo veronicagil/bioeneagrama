@@ -262,11 +262,56 @@ function analizarResultados(scores) {
   return { tot, max, min, media, encima, enRef, debajo, principales, segunda, bajas, centros, triadas, sobre: t => tot(t) >= media };
 }
 
+// ── Empate en el valor más alto: cómo pueden estar interactuando esas energías ──
+// Se arma con la teoría de base (ejes, flechas, alas y centros) y con los textos de cada energía.
+const delTipoCorto = t => 'la energía ' + delTipo(t);
+const centroDe = t => TIPOS[t].centro.split('—')[0].trim().toLowerCase();
+const CENTRO_PROCESA = { visceral: 'desde el cuerpo y la acción', sentimiento: 'desde la emoción y el vínculo', mental: 'desde el pensamiento y el análisis' };
+
+function relacionEntre(t1, t2) {
+  const frases = [];
+  const eje = EJES.find(e => e.tipos.includes(t1) && e.tipos.includes(t2));
+  if (eje) frases.push('Estas dos energías forman el <strong>' + 'eje del ' + eje.nombre.replace('Eje del ', '').toLowerCase() + '</strong>: son complementarias, y cuando las dos están activas se equilibran y se sostienen mutuamente. Es un recurso muy valioso.');
+  [[t1, t2], [t2, t1]].forEach(([x, y]) => {
+    if (TIPOS[x].integracion === y) frases.push('La energía ' + delTipo(y) + ' es el <strong>camino de crecimiento</strong> ' + delTipo(x) + ': cuando ' + delTipoCorto(x) + ' está en armonía, se mueve naturalmente hacia las cualidades ' + delTipo(y) + '.');
+    if (TIPOS[x].desintegracion === y) frases.push('Cuando ' + delTipoCorto(x) + ' está bajo tensión, tiende a tomar lo más difícil ' + delTipo(y) + '. Darte cuenta de ese movimiento es una pista muy valiosa para volver a tu centro.');
+  });
+  const vecinas = Math.abs(t1 - t2) === 1 || (Math.min(t1, t2) === 1 && Math.max(t1, t2) === 9);
+  if (vecinas) frases.push('Son energías <strong>vecinas</strong> en el símbolo: una funciona como ala de la otra, y por eso suelen teñirse y potenciarse entre sí.');
+  if (centroDe(t1) === centroDe(t2)) {
+    frases.push('Las dos pertenecen al mismo centro, así que hoy tu manera de procesar la vida pasa con mucha fuerza ' + CENTRO_PROCESA[centroDe(t1)] + '.');
+  } else {
+    frases.push('Vienen de centros distintos: ' + delTipoCorto(t1) + ' procesa la vida ' + CENTRO_PROCESA[centroDe(t1)] + ', y la ' + delTipo(t2) + ', ' + CENTRO_PROCESA[centroDe(t2)] + '. Eso puede darte una mirada amplia, y también algún tironeo interno.');
+  }
+  return frases;
+}
+
+function interaccionEnergias(tipos) {
+  const p = [];
+  p.push('Que ' + (['', '', 'dos', 'tres', 'cuatro', 'cinco'][tipos.length] || tipos.length) + ' energías aparezcan' + ' con la misma fuerza habla de una manera de estar en la vida donde conviven distintos impulsos: ' +
+    enLista(tipos.map(t => 'el de <strong>' + LECTURA_TIPO[t].verbo + '</strong>')) + '.');
+  for (let i = 0; i < tipos.length; i++) for (let j = i + 1; j < tipos.length; j++) {
+    const rel = relacionEntre(tipos[i], tipos[j]);
+    if (tipos.length > 2) rel[0] = '<strong>' + mayus(nombreTipo(tipos[i])) + ' y ' + nombreTipo(tipos[j]) + ':</strong> ' + rel[0].charAt(0).toLowerCase() + rel[0].slice(1);
+    p.push(rel.join(' '));
+  }
+  const [t1, t2] = tipos;
+  p.push('Cuando se potencian, pueden reunir ' + ENERGIAS[t1].cualidades + ' con ' + ENERGIAS[t2].cualidades + (tipos[2] ? ', y también ' + ENERGIAS[tipos[2]].cualidades : '') + '. ' +
+    'Cuando tironean, quizás sientas que una parte tuya tiende a ' + LECTURA_TIPO[t1].automatismo + ', mientras otra tiende a ' + LECTURA_TIPO[t2].automatismo + (tipos[2] ? ', y otra más, a ' + LECTURA_TIPO[tipos[2]].automatismo : '') + '.');
+  p.push('No se trata de elegir una: todas son parte tuya. La invitación es observar en qué situaciones toma la delantera cada una, y qué te pasa cuando se encuentran.');
+  return p;
+}
+
 // ── Versión para la persona: síntesis clara de su momento actual ──
 function construirSintesis(scores) {
   const a = analizarResultados(scores);
   const d = a.principales[0];
   const L = LECTURA_TIPO[d];
+  const empate = a.principales.length > 1;
+  const luzSombra = t => {
+    const Lt = LECTURA_TIPO[t];
+    return 'En su luz, ' + Lt.recurso.charAt(0).toLowerCase() + Lt.recurso.slice(1) + ' En su sombra, puede aparecer la tendencia a ' + Lt.sombra + '.';
+  };
 
   let marcada;
   if (a.principales.length > 1) {
@@ -296,23 +341,31 @@ function construirSintesis(scores) {
       calc: '(' + a.max + ' + ' + a.min + ') ÷ 2 = ',
       uso: 'No indica cuánto vale una energía: sirve para ubicarlas. Las que quedan <strong>por encima</strong> de tu media son las más activas hoy; las que quedan <strong>por debajo</strong> son las que hoy están más en pausa.'
     },
-    leyendaSimbolo: 'El punto con el halo es tu energía más marcada; en el centro está tu media. En naranja, las energías por encima de tu media; en violeta, las que están por debajo. Las líneas interiores unen las energías que se influyen entre sí.',
+    empate: empate,
+    leyendaSimbolo: (empate ? 'Los puntos con halo son tus energías más marcadas, con el mismo valor' : 'El punto con el halo es tu energía más marcada') + '; en el centro está tu media. En naranja, las energías por encima de tu media; en violeta, las que están por debajo. Las líneas interiores unen las energías que se influyen entre sí.',
     grupos: { encima: a.encima, enRef: a.enRef, debajo: a.debajo },
-    marcada: [
+    marcada: empate ? [
+      marcada,
+      'Como estas energías tienen el mismo valor, <strong>esta primera devolución no puede hablar de tu esencia</strong>, la energía con la que nacemos y que rige nuestra manera de estar en la vida. Hoy están funcionando con la misma fuerza, y descubrir cuál de ellas es tu esencia es justamente uno de los aspectos que se trabajan en una lectura personalizada.'
+    ] : [
       marcada,
       'En el símbolo aparece destacada porque marca una <strong>tendencia hacia tu esencia</strong>, la energía con la que nacemos y que no cambia. Esa tendencia se confirma con el tiempo y en una lectura personalizada; por ahora muestra cómo te estás moviendo hoy.'
     ],
-    // Luces y sombras de la energía más marcada: va bajo su propio título en el mail
-    caracteristicas: [
-      'En su luz, ' + L.recurso.charAt(0).toLowerCase() + L.recurso.slice(1) + ' En su sombra, puede aparecer la tendencia a ' + L.sombra + '. Las dos caras son parte de lo que todos tenemos.'
-    ],
+    // Luces y sombras de la (o las) energías más marcadas: va bajo su propio título en el mail
+    caracteristicas: empate
+      ? a.principales.map(t => '<strong>' + TIPOS[t].nombre + ' (tipo ' + t + ')</strong>. ' + luzSombra(t)).concat(['Las dos caras, luz y sombra, son parte de lo que todos tenemos.'])
+      : [luzSombra(d) + ' Las dos caras son parte de lo que todos tenemos.'],
+    // Solo con empate: reflexión sobre cómo pueden estar interactuando esas energías
+    interaccion: empate ? interaccionEnergias(a.principales) : null,
     bajas: {
       intro: 'Tus energías más bajas son las que hoy te conviene trabajar. El camino es ir acercándolas a tu media para integrarlas, no que todos los números queden iguales.',
       items: a.bajas.map(t => '<strong>' + nombreTipo(t) + ' (' + a.tot(t) + ')</strong>: ' + LECTURA_TIPO[t].recursoBajo)
     },
     autoobservacion: 'La clave es la <strong>AUTOOBSERVACIÓN</strong>: darte cuenta, en el momento, de cuándo reaccionás en automático. Ese registro es lo que te permite "hackear" tus automatismos y elegir cómo responder, para vivir de manera más consciente.',
-    practica: L.practica,
-    preguntaPractica: L.preguntaFinal
+    practica: empate
+      ? 'Durante esta semana, en distintas situaciones, observá cuál de tus energías más marcadas toma la delantera: ' + enLista(a.principales.map(t => delTipoCorto(t))) + '. Anotá qué la despertó y cómo te sentiste.'
+      : L.practica,
+    preguntaPractica: empate ? '¿Desde cuál de estas energías estoy respondiendo ahora, y qué ' + (a.principales.length > 2 ? 'necesitan las otras' : 'necesita la otra') + '?' : L.preguntaFinal
   };
 }
 
@@ -386,15 +439,21 @@ function construirLecturaCompleta(scores) {
   const trDom = REACCION_TRIADA[tipo.triada];
 
   // 0. Síntesis interpretativa
-  let sint = 'Hoy se mueve sobre todo desde la energía <strong>' + delTipo(d) + '</strong> (' + a.tot(d) + '), del centro de ' + cDom.nombre.toLowerCase();
-  if (a.segunda) sint += ', acompañada por la ' + delTipo(a.segunda) + ' (' + a.tot(a.segunda) + ')';
-  sint += '. ';
+  const empate = a.principales.length > 1;
+  let sint;
+  if (empate) {
+    sint = 'Hoy se mueve con la misma fuerza desde las energías ' + enLista(a.principales.map(t => '<strong>' + delTipo(t) + '</strong>')) + ' (' + a.max + ' cada una). Por el empate, la primera devolución no señala una energía que rija: discernir la esencia es tarea de la consulta. ';
+  } else {
+    sint = 'Hoy se mueve sobre todo desde la energía <strong>' + delTipo(d) + '</strong> (' + a.tot(d) + '), del centro de ' + cDom.nombre.toLowerCase();
+    if (a.segunda) sint += ', acompañada por la ' + delTipo(a.segunda) + ' (' + a.tot(a.segunda) + ')';
+    sint += '. ';
+  }
   if (c[0].suma > c[2].suma) sint += 'El centro más activo es el de ' + c[0].nombre.toLowerCase() + ' y el más en pausa, el de ' + c[2].nombre.toLowerCase() + '. ';
-  sint += 'Ante los conflictos, su energía principal tiende a ' + trDom.accion + '. ';
+  if (!empate) sint += 'Ante los conflictos, su energía principal tiende a ' + trDom.accion + '. ';
   if (a.bajas.length) sint += 'Las energías más bajas (' + enLista(a.bajas.map(t => nombreTipo(t) + ' ' + a.tot(t))) + ') orientan los miedos circunstanciales a explorar en la consulta.';
   secciones.push({
     titulo: 'Síntesis para la consultora',
-    parrafos: [sint, 'Hipótesis de trabajo: observar la respuesta automática de ' + L.automatismo + (a.bajas[0] ? ', y cómo integrar la energía ' + delTipo(a.bajas[0]) + ' (' + LECTURA_TIPO[a.bajas[0]].recursoBajo.replace(/.$/, '') + ')' : '') + '.']
+    parrafos: [sint, 'Hipótesis de trabajo: observar la respuesta automática de ' + (empate ? enLista(a.principales.map(t => LECTURA_TIPO[t].automatismo + ' (' + t + ')')) : L.automatismo) + (a.bajas[0] ? ', y cómo integrar la energía ' + delTipo(a.bajas[0]) + ' (' + LECTURA_TIPO[a.bajas[0]].recursoBajo.replace(/.$/, '') + ')' : '') + '.']
   });
 
   // 1. Más altos y más bajos
@@ -409,16 +468,27 @@ function construirLecturaCompleta(scores) {
 
   // 2. Las energías más marcadas
   const marc = [];
-  marc.push(a.principales.length > 1
-    ? 'Energías más marcadas, empatadas: ' + enLista(a.principales.map(pts)) + '.'
-    : '<strong>' + tTipo(d) + '</strong> (' + a.tot(d) + '), identificada con ' + E.identidad + '. No necesariamente es la esencia: es la energía desde la que se está actuando hoy; la esencia se descubre con tiempo y una lectura más profunda.');
-  marc.push('<strong>Motivación:</strong> ' + tipo.motivacion.toLowerCase() + '. <strong>Miedo base:</strong> ' + tipo.miedo.toLowerCase() + '. <strong>Transformación:</strong> ' + tipo.transformacion.toLowerCase() + '.');
-  marc.push('<strong>En conciencia ampliada</strong> ' + T.ampliada + '.');
-  marc.push('<strong>En conciencia alterada</strong> ' + T.alterada + '.');
-  marc.push('<strong>Tiene que evitar</strong> ' + T.evitar + '.');
-  const dif = s.luz - s.sombra;
-  marc.push('<strong>Luz ' + s.luz + ' / sombra ' + s.sombra + '</strong> (10 posibles en cada una): ' +
-    (Math.abs(dif) < DIF_LUZ_SOMBRA ? 'presencia cercana de ambas caras.' : dif > 0 ? 'predomina la luz: está viviendo esta energía más desde su versión ' + E.luz + '.' : 'predomina la sombra (' + E.sombra + '): invitación a poner conciencia para llevarla hacia la luz.'));
+  const teoriaDe = (t, conTitulo) => {
+    const tp = TIPOS[t], Et = ENERGIAS[t], Tt = TEORIA_TIPO[t], st = scores[t];
+    const pre = conTitulo ? '<strong>' + tTipo(t) + ':</strong> ' : '';
+    const dift = st.luz - st.sombra;
+    return [
+      pre + '<strong>Motivación:</strong> ' + tp.motivacion.toLowerCase() + '. <strong>Miedo base:</strong> ' + tp.miedo.toLowerCase() + '. <strong>Transformación:</strong> ' + tp.transformacion.toLowerCase() + '.',
+      '<strong>En conciencia ampliada</strong> ' + Tt.ampliada + '.',
+      '<strong>En conciencia alterada</strong> ' + Tt.alterada + '.',
+      '<strong>Tiene que evitar</strong> ' + Tt.evitar + (/[.!?]$/.test(Tt.evitar) ? '' : '.'),
+      '<strong>Luz ' + st.luz + ' / sombra ' + st.sombra + '</strong> (10 posibles en cada una): ' +
+        (Math.abs(dift) < DIF_LUZ_SOMBRA ? 'presencia cercana de ambas caras.' : dift > 0 ? 'predomina la luz: está viviendo esta energía más desde su versión ' + Et.luz + '.' : 'predomina la sombra (' + Et.sombra + '): invitación a poner conciencia para llevarla hacia la luz.')
+    ];
+  };
+  if (empate) {
+    marc.push('Energías más marcadas, <strong>empatadas</strong>: ' + enLista(a.principales.map(pts)) + '. Ninguna se impone sobre las otras, por eso todavía no se puede hablar de la esencia como energía que rige: en la consulta conviene explorar cuál aparece primero ante la presión y cuál en la calma.');
+    a.principales.forEach(t => marc.push(...teoriaDe(t, true)));
+    marc.push('<strong>Cómo pueden estar interactuando:</strong> ' + interaccionEnergias(a.principales).join(' '));
+  } else {
+    marc.push('<strong>' + tTipo(d) + '</strong> (' + a.tot(d) + '), identificada con ' + E.identidad + '. No necesariamente es la esencia: es la energía desde la que se está actuando hoy; la esencia se descubre con tiempo y una lectura más profunda.');
+    marc.push(...teoriaDe(d, false));
+  }
   if (a.segunda) {
     const T2 = TEORIA_TIPO[a.segunda];
     marc.push('La acompaña <strong>' + tTipo(a.segunda) + '</strong> (' + a.tot(a.segunda) + ls(a.segunda) + '), que en conciencia ampliada ' + T2.ampliada + '; en conciencia alterada ' + T2.alterada + '. Juntas combinan ' + L.verbo + ' con ' + LECTURA_TIPO[a.segunda].verbo + '. No confundir con un ala.');
@@ -426,10 +496,12 @@ function construirLecturaCompleta(scores) {
   secciones.push({
     titulo: 'Las energías más marcadas',
     parrafos: marc,
-    facetas: [['Para observar', 'La respuesta automática de ' + L.automatismo + '.'], ['Por ejemplo', L.ejemplo]],
-    pregunta: L.pregunta,
+    facetas: empate
+      ? a.principales.map(t => ['Para observar en ' + nombreTipo(t), 'La respuesta automática de ' + LECTURA_TIPO[t].automatismo + '. ' + LECTURA_TIPO[t].ejemplo])
+      : [['Para observar', 'La respuesta automática de ' + L.automatismo + '.'], ['Por ejemplo', L.ejemplo]],
+    pregunta: empate ? a.principales.map(t => LECTURA_TIPO[t].pregunta).join(' ') : L.pregunta,
     cita: 'Aquello que es tu don puede ser también tu trampa.',
-    citaTexto: L.donTrampa + ' «El exceso enferma» (E. Fromm).'
+    citaTexto: (empate ? a.principales.map(t => LECTURA_TIPO[t].donTrampa).join(' ') : L.donTrampa) + ' «El exceso enferma» (E. Fromm).'
   });
 
   // 3. Centros operativos y miedos constitutivos
@@ -440,8 +512,12 @@ function construirLecturaCompleta(scores) {
     lecC.push('Se mueve principalmente desde el ' + c[0].largo + ', cuyo miedo constitutivo es ' + c[0].miedo + '. Darse cuenta de cuándo ese miedo domina es un buen indicador para volver al observador interno.');
     if (c[1].suma !== c[2].suma) lecC.push('El centro más en pausa es el ' + c[2].largo + ' (' + c[2].foco + '): ahí hay recursos para integrar.');
   }
-  lecC.push('La energía más marcada pertenece al centro de ' + cDom.nombre.toLowerCase() + ' (miedo constitutivo: ' + cDom.miedo + ')' +
-    (cDom.clave === c[0].clave ? ', que coincide con el centro más activo.' : '; el centro más activo es otro: explorar esa diferencia.'));
+  if (empate) {
+    a.principales.forEach(t => { const ct = c.find(x => x.tipos.includes(t)); lecC.push('La energía ' + delTipo(t) + ' pertenece al centro de ' + ct.nombre.toLowerCase() + ' (miedo constitutivo: ' + ct.miedo + ')' + (ct.clave === c[0].clave ? ', que coincide con el centro más activo.' : '.')); });
+  } else {
+    lecC.push('La energía más marcada pertenece al centro de ' + cDom.nombre.toLowerCase() + ' (miedo constitutivo: ' + cDom.miedo + ')' +
+      (cDom.clave === c[0].clave ? ', que coincide con el centro más activo.' : '; el centro más activo es otro: explorar esa diferencia.'));
+  }
   secciones.push({
     titulo: 'Centros operativos y miedos constitutivos',
     intro: 'Los miedos constitutivos acompañan a cada esencia a lo largo de toda la vida: hay uno de los tres cerebros que actúa más allá de la voluntad. Cada centro reúne 3 energías × 20 afirmaciones = 60 posibles, por eso se comparan en bruto.',
@@ -450,7 +526,9 @@ function construirLecturaCompleta(scores) {
 
   // 4. Tríadas según cómo reaccionan ante los conflictos
   const tr = a.triadas;
-  const trCierre = ['Ante los conflictos, la energía más marcada tiende a <strong>' + trDom.accion + '</strong>. Herida primaria (experiencia primaria del nacimiento): ' + trDom.herida + '. <strong>Clave evolutiva:</strong> ' + trDom.clave + '.'];
+  const trCierre = empate
+    ? a.principales.map(t => { const r = REACCION_TRIADA[TIPOS[t].triada]; return 'Ante los conflictos, la energía ' + delTipo(t) + ' tiende a <strong>' + r.accion + '</strong>. Herida primaria: ' + r.herida + '. <strong>Clave evolutiva:</strong> ' + r.clave + '.'; })
+    : ['Ante los conflictos, la energía más marcada tiende a <strong>' + trDom.accion + '</strong>. Herida primaria (experiencia primaria del nacimiento): ' + trDom.herida + '. <strong>Clave evolutiva:</strong> ' + trDom.clave + '.'];
   if (tr[0].id !== tipo.triada && tr[0].suma > tr[1].suma) {
     trCierre.push('La tríada con más puntaje es la ' + tr[0].nombre.toLowerCase() + ' (' + REACCION_TRIADA[tr[0].id].accion + '): explorar si esa reacción aparece hoy con más fuerza que la de su energía principal.');
   }
@@ -463,7 +541,9 @@ function construirLecturaCompleta(scores) {
   // 5. Tríadas hornevianas (clásicas)
   const hv = HORNEVIANAS.map(h => ({ ...h, suma: h.tipos.reduce((acc, t) => acc + a.tot(t), 0) })).sort((x, y) => y.suma - x.suma);
   const hvDom = hv.find(h => h.tipos.includes(d));
-  const hvCierre = ['La energía más marcada pertenece al grupo de los <strong>' + hvDom.nombre.toLowerCase() + '</strong>: ' + hvDom.texto + '.'];
+  const hvCierre = empate
+    ? a.principales.map(t => { const h = hv.find(x => x.tipos.includes(t)); return 'La energía ' + delTipo(t) + ' pertenece al grupo de los <strong>' + h.nombre.toLowerCase() + '</strong>: ' + h.texto + '.'; })
+    : ['La energía más marcada pertenece al grupo de los <strong>' + hvDom.nombre.toLowerCase() + '</strong>: ' + hvDom.texto + '.'];
   if (hv[0].suma > hv[1].suma && hv[0].nombre !== hvDom.nombre) hvCierre.push('El grupo con más puntaje es el de los ' + hv[0].nombre.toLowerCase() + ': ' + hv[0].texto + '.');
   secciones.push({
     titulo: 'Tríadas hornevianas',
@@ -473,30 +553,36 @@ function construirLecturaCompleta(scores) {
   });
 
   // 6. Alas
-  const alaD = tipo.ala_desarrolla, alaC = tipo.ala_cuesta;
-  let alas = 'El ' + d + ' ' + T.alas + '. En sus resultados: ' + pts(alaD) + ' (' + estado(alaD) + ') y ' + pts(alaC) + ' (' + estado(alaC) + '). ';
+  const alasDe = t => {
+  const alaD = TIPOS[t].ala_desarrolla, alaC = TIPOS[t].ala_cuesta;
+  let alas = 'El ' + t + ' ' + TEORIA_TIPO[t].alas + '. En sus resultados: ' + pts(alaD) + ' (' + estado(alaD) + ') y ' + pts(alaC) + ' (' + estado(alaC) + '). ';
   if (a.sobre(alaD) && a.sobre(alaC))        alas += 'Las dos alas están encendidas: energías activas y conocidas que la equilibran.';
   else if (!a.sobre(alaD) && !a.sobre(alaC)) alas += 'Con las dos alas por debajo de la media le costará «levantar vuelo» en su camino de evolución: necesita enfocar y trabajar aspectos de esas tipologías para equilibrarse.';
   else {
     const on = a.sobre(alaD) ? alaD : alaC, off = on === alaD ? alaC : alaD;
     alas += 'El ala ' + on + ' está activa; el ala ' + off + ' está por debajo de la media y puede ser una energía desconocida para trabajar.';
   }
-  secciones.push({ titulo: 'Alas', intro: 'Son las tipologías a ambos lados de la propia: representan las cualidades y atributos que equilibran. Es conveniente que estén por encima de la media.', parrafos: [alas] });
+  return alas;
+  };
+  secciones.push({ titulo: 'Alas', intro: 'Son las tipologías a ambos lados de la propia: representan las cualidades y atributos que equilibran. Es conveniente que estén por encima de la media.', parrafos: a.principales.slice(0, empate ? 9 : 1).map(alasDe) });
 
   // 7. Brazos
-  const int = tipo.integracion, des = tipo.desintegracion;
-  let brazos = 'Integración → ' + pts(int) + ' (' + estado(int) + '); desintegración → ' + pts(des) + ' (' + estado(des) + '). ';
+  const brazosDe = t => {
+  const int = TIPOS[t].integracion, des = TIPOS[t].desintegracion;
+  let brazos = (empate ? '<strong>' + tTipo(t) + ':</strong> ' : '') + 'Integración → ' + pts(int) + ' (' + estado(int) + '); desintegración → ' + pts(des) + ' (' + estado(des) + '). ';
   if (a.sobre(int) && a.sobre(des))        brazos += 'Los dos por encima de la media: está tomando el tesoro y va bien en su camino de integración.';
   else if (!a.sobre(int) && !a.sobre(des)) brazos += 'Los dos por debajo de la media, «brazos caídos»: no está tomando el tesoro ni yendo hacia el crecimiento. Momento de activar el camino de integración.';
   else if (a.sobre(int))                   brazos += 'Integración arriba y el otro brazo abajo: peligro de quedarse en la forma y no ir al fondo.';
   else                                     brazos += 'Integración por debajo de la media: conocer el camino de desintegración le permite saber cuándo actúa desde la sombra, mirarlo y volver cada vez más rápido.';
-  secciones.push({ titulo: 'Brazos (integración y desintegración)', intro: 'Muestran cómo se fue constituyendo el ego olvidando el Yo esencial, y qué camino recorrer para encontrarlo.', parrafos: [brazos] });
+  return brazos;
+  };
+  secciones.push({ titulo: 'Brazos (integración y desintegración)', intro: 'Muestran cómo se fue constituyendo el ego olvidando el Yo esencial, y qué camino recorrer para encontrarlo.', parrafos: a.principales.slice(0, empate ? 9 : 1).map(brazosDe) });
 
   // 8. Dilemas
   const dil = DILEMAS.map(x => {
     const [t1, t2] = x.tipos;
     const mas = a.tot(t1) >= a.tot(t2) ? t1 : t2, menos = mas === t1 ? t2 : t1;
-    const propio = x.tipos.includes(d) ? ' <em>(incluye su energía más marcada)</em>' : '';
+    const propio = x.tipos.some(t => a.principales.includes(t)) ? ' <em>(incluye su energía más marcada)</em>' : '';
     return '<strong>' + x.nombre + '</strong> (' + t1 + '–' + t2 + ')' + propio + ': ' +
       (a.tot(t1) === a.tot(t2) ? 'polos parejos (' + a.tot(t1) + ', ' + estado(t1) + ').' : 'más activado el ' + mas + ' (' + a.tot(mas) + ', ' + estado(mas) + '), menos el ' + menos + ' (' + a.tot(menos) + ', ' + estado(menos) + ').') +
       ' ' + DILEMA_TEXTO[t1 + '-' + t2];
@@ -531,7 +617,9 @@ function construirLecturaCompleta(scores) {
 
   // 11. Prácticas
   const foco = a.bajas[0];
-  const prac = ['<strong>Desde la energía más marcada:</strong> ' + L.practica + ' <em>' + L.preguntaFinal + '</em>'];
+  const prac = empate
+    ? a.principales.map(t => '<strong>Desde la energía ' + delTipo(t) + ':</strong> ' + LECTURA_TIPO[t].practica + ' <em>' + LECTURA_TIPO[t].preguntaFinal + '</em>')
+    : ['<strong>Desde la energía más marcada:</strong> ' + L.practica + ' <em>' + L.preguntaFinal + '</em>'];
   if (foco) prac.push('<strong>Para integrar la energía ' + delTipo(foco) + ':</strong> ' + mayus(ENERGIAS[foco].practica) + ' <em>' + ENERGIAS[foco].pregunta + '</em>');
   prac.push('Y en cada situación: <strong>¿fluyo o empujo?</strong>');
   secciones.push({ titulo: 'Prácticas posibles', parrafos: prac });

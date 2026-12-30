@@ -48,7 +48,7 @@ function renderEnea(containerId, scores, media, showLabels) {
     const [x, y] = typeXY(t, CX, CY, RC);
     let color, size;
 
-    if (t === maxT)      { color = '#FF6634'; size = 5; }
+    if (totals[t] === maxVal) { color = '#FF6634'; size = 5; }
     else if (t === minT) { color = '#470F23'; size = 3; }
     else if (totals[t] >= media) { color = '#FF6634'; size = 3.5; }
     else                 { color = '#C9B3E6'; size = 2.2; }

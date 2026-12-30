@@ -206,8 +206,6 @@ section{padding:clamp(64px,9vw,112px) 0}
 .recMini li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--naranja)}
 .recMini .go{color:var(--marsala);font-weight:600}
 .pagehead.recHead{background:var(--marsala);color:var(--crema);position:relative;overflow:hidden}
-.recHead .star{width:440px;right:-120px;top:-90px;opacity:.28}
-.recHead .star polygon,.recHead .star circle{stroke:var(--lila)}
 .pagehead.recHead h1,.pagehead.recHead p.sub,.pagehead.recHead .migas,.pagehead.recHead .migas a{color:var(--crema)}
 .pagehead.recHead h1 em{color:var(--naranja)}
 .pagehead.recHead .label{color:var(--lila)}

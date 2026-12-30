@@ -5,7 +5,7 @@ En el código cada uno está marcado con un comentario `<!-- PENDIENTE: ... -->`
 
 | # | Qué falta | Dónde va | Archivo |
 |---|---|---|---|
-| 1 | **Tu formación y recorrido** (dónde estudiaste, desde cuándo trabajás, etc.) | Sección "Quién soy", al final del texto | `sitio/index.html` |
+| 1 | ~~Tu formación y recorrido~~ **Hecho** (página /recorrido/ y adelanto en "Quién soy"). Pendiente: testimonios de personas que atendiste | Sección cerca de "Qué podés obtener en una consulta" | `index.html` |
 | 2 | **Encuentro 2 "Proyecto y sentido"**: una línea corta, como las de los otros encuentros ("Tu mapa personal y tu esencia") | Sesiones → Proceso de acompañamiento | `sitio/index.html` |
 | 3 | **Próximas fechas de talleres online**. Mientras tanto hay un botón "Avisame de las próximas fechas" que abre WhatsApp | Talleres → Talleres online y webinars | `sitio/index.html` |
 | 4 | **Tu Instagram** (el usuario, por ejemplo @bioeneagrama) | Contacto | `sitio/index.html` y las páginas del blog |

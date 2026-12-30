@@ -149,6 +149,25 @@ section{padding:clamp(64px,9vw,112px) 0}
 .metodo .star polygon,.metodo .star circle{stroke:var(--lila)}
 .metodo .logo{width:min(360px,80%);margin-bottom:36px}
 .intro+.metodo{border-top:1px solid rgba(227,204,255,.18)}
+.queenea{background:var(--cielo);text-align:center}
+.queenea .wrap{max-width:760px}
+.queenea .label{color:var(--marsala)}
+.queenea h2 em{color:#B83E1A}
+.queenea .lead{margin:0 auto 18px;max-width:56ch;font-family:var(--sans);font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--ink)}
+.queenea p{max-width:56ch;margin-inline:auto}
+.queenea .go{display:inline-block;margin-top:8px;color:var(--marsala);font-weight:600}
+.miniTest{margin:36px auto 0;max-width:620px;background:#fff;border:1px solid #4710231f;border-radius:20px;padding:22px 26px}
+.miniTest p{margin:0 0 14px}
+.biodeco .lead{font-family:var(--sans);font-size:clamp(17px,1.6vw,19px);color:var(--ink)}
+.biodeco .go,.bio .llegada{color:var(--marsala);font-weight:600}
+.biodeco .frame{border-radius:16px 16px 200px 200px;aspect-ratio:4/5}
+.bioLogo{display:block;width:min(400px,80%);height:auto;margin:0 auto 32px}
+#bioeneagrama>.wrap>h2,#bioeneagrama>.wrap>.lead{text-align:center;margin-inline:auto}
+.bio .llegada{font-family:var(--serif);font-size:22px;font-weight:400;text-align:center;margin:28px auto 0;max-width:40ch}
+.obtenes{margin:0 0 8px;padding-left:1.1em}
+.obtenes li{margin:0 0 8px}
+.obtenes li::marker{color:var(--naranja)}
+.invita .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .invita{background:var(--lila);text-align:center}
 .invita .wrap{max-width:760px}
 .invita h2 em{color:#B83E1A}

@@ -69,7 +69,7 @@
         if (!r.ok) throw new Error('envio');
         mostrarTurno(nombre, email);
       }).catch(function () {
-        btn.textContent = '📩 Enviar cuestionario y solicitar consulta';
+        btn.textContent = '📩 Enviar resultados y solicitar turno';
         btn.disabled = false;
         alert('No pudimos enviar el cuestionario. Revisá tu conexión y probá de nuevo.');
       });
@@ -78,7 +78,7 @@
     // Cierre: cuestionario recibido → tecla para coordinar el turno por WhatsApp
     function mostrarTurno(nombre, email) {
       let msg = '🌀 *Bio Eneagrama — Turno de consulta*\n\n';
-      msg += 'Hola Vero, ya te envié el cuestionario. Quiero coordinar un turno para mi devolución personalizada.\n\n';
+      msg += 'Hola Vero, ya te envié los resultados del cuestionario. Quiero solicitar un turno para la consulta.\n\n';
       if (nombre.trim()) msg += '👤 ' + nombre.trim().split('\n')[0] + '\n';
       if (email.trim())  msg += '📧 ' + email.trim() + '\n';
       document.getElementById('btn-turno').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);

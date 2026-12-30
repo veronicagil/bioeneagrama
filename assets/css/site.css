@@ -198,6 +198,34 @@ section{padding:clamp(64px,9vw,112px) 0}
 .obtenes li::marker{color:var(--naranja)}
 .invita .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .invita{background:var(--lila);text-align:center}
+/* Solicitar lectura */
+.pedidoSec{background:var(--crema)}
+.pedidoGrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+@media(max-width:860px){.pedidoGrid{grid-template-columns:1fr}}
+.pasosPedido{list-style:none;margin:0;padding:0;counter-reset:pp;display:grid;gap:18px}
+.pasosPedido li{counter-increment:pp;display:grid;grid-template-columns:34px 1fr;column-gap:14px;border-top:1px solid #47102333;padding-top:16px}
+.pasosPedido li::before{content:counter(pp);grid-row:span 2;width:30px;height:30px;border-radius:50%;border:2px solid #C9B0F0;color:#7d5bb3;font-weight:700;font-size:13px;display:grid;place-items:center}
+.pasosPedido li:nth-child(2)::before{border-color:#E7A3C8;color:#a4457a}
+.pasosPedido li:nth-child(3)::before{border-color:var(--naranja);background:var(--naranja);color:#2a0912}
+.pasosPedido b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--marsala);line-height:1.25}
+.pasosPedido span{font-size:16px}
+.pedido,.pedidoOk{background:#fff;border:1px solid #4710231f;border-radius:20px;padding:clamp(24px,3vw,36px)}
+.pedido h2,.pedidoOk h2{font-size:clamp(26px,3vw,34px);color:var(--marsala)}
+.pedidoOk h2 em{color:#B83E1A}
+.pedido label{display:block;font-size:14px;font-weight:500;margin:16px 0 6px;color:var(--marsala)}
+.pedido input:not([type=radio]),.pedido textarea{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #47102333;padding:10px 14px;font:16px var(--sans);background:var(--crema);color:var(--ink);box-sizing:border-box}
+.pedido textarea{resize:vertical}
+.pedido [aria-invalid="true"]{border-color:var(--naranja)!important}
+.pedido fieldset{border:0;padding:0;margin:16px 0 0}
+.pedido legend{font-size:14px;font-weight:500;color:var(--marsala);margin-bottom:6px}
+.pedido label.op{display:inline-flex;align-items:center;gap:8px;margin:4px 18px 0 0;font-weight:400;font-size:16px;color:var(--ink)}
+.pedido .opc{font-weight:400;opacity:.7}
+.pedido .btn{margin-top:22px;width:100%;justify-content:center}
+.pedido .btn[disabled]{opacity:.7;cursor:wait}
+.pedido .msg{margin:14px 0 0;font-size:15px;min-height:1.2em}
+.pedido .msg.err{color:#B83E1A}
+.pedido .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pedidoOk .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .invita .nota{font-size:13px;color:var(--marsala);opacity:.8;max-width:60ch;margin:28px auto 0}
 /* Mi recorrido */
 .recMini{margin-top:28px;padding:22px 24px;background:#fffaf4;border:1px solid #4710231f;border-radius:20px}
